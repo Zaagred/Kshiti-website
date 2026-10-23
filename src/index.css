@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Bulletproof Cross-Browser Gradient Text */
+.gradient-text,
+.brand-gradient-text,
+.hero-gradient-text,
+.hero-gradient-title {
+  color: #ea580c;
+  display: inline-block;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .gradient-text,
+  .brand-gradient-text,
+  .hero-gradient-text,
+  .hero-gradient-title {
+    background-image: linear-gradient(135deg, #e11d48 0%, #ea580c 50%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+@keyframes floatSlow {
+
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.01);
+  }
+}
+
+@keyframes waveGentle {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-8px) scaleY(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-wave-gentle {
+  animation: waveGentle 11s ease-in-out infinite;
+}
