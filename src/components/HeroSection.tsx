@@ -217,19 +217,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 xl:gap-14 items-center">
           {/* Left column: typography and actions */}
           <div className="lg:col-span-7 2xl:col-span-7 max-w-2xl xl:max-w-3xl">
-            <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 px-4 py-2 rounded-full bg-orange-100/80 border border-orange-300 text-xs sm:text-sm font-semibold tracking-wide shadow-xs mb-5">
-              <span className="text-red-700 font-extrabold tracking-wider uppercase">Kshiti Enterprises</span>
-              <span className="text-orange-400 font-bold" aria-hidden="true">·</span>
-              <span className="text-slate-900 font-bold">Kudlur, Kushalnagar, Kodagu</span>
-              <span className="text-orange-400 font-bold" aria-hidden="true">·</span>
-              <span className="text-slate-600 font-semibold">Karnataka</span>
-            </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6 font-display text-balance">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl 2xl:text-[5rem] font-extrabold tracking-tight text-slate-900 leading-[1.08] mb-6 font-display text-balance">
               <span className="text-orange-600">
                 Transform Your Space.
               </span>
-              <span className="block text-slate-900 mt-1">Elevate Your Interiors.</span>
+              <span className="block text-slate-900 mt-1 sm:mt-2">Elevate Your Interiors.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">

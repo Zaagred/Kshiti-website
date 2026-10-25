@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Kshiti Enterprises Signature Brand Architectural Emblem -->
+  <g transform="translate(80, 80) scale(1.05) translate(-100, -66)">
+    <!-- Tower 1 (Leftmost, angled top up-right) -->
+    <path d="M 72,75 L 85,60 L 85,108 L 72,118 Z" fill="#FF3B47" />
+    
+    <!-- Tower 2 (Center-left, taller, angled top up-right) -->
+    <path d="M 88,48 L 98,34 L 98,98 L 88,106 Z" fill="#FF3B47" />
+
+    <!-- Tower 3 (Tallest Pinnacle, angled top down-right) -->
+    <path d="M 101,10 L 114,24 L 114,98 L 101,98 Z" fill="#FF3B47" />
+
+    <!-- Tower 4 (Rightmost, angled top down-right) -->
+    <path d="M 117,45 L 128,58 L 128,118 L 117,108 Z" fill="#FF3B47" />
+
+    <!-- House Gable Roof with Horizontal Wings -->
+    <path
+      d="M 35,119 L 62,119 L 100,82 L 138,119 L 165,119 C 162,118 155,117 146,116 L 100,72 L 54,116 C 45,117 38,118 35,119 Z"
+      fill="#FF3B47"
+    />
+    <path
+      d="M 48,120 L 100,75 L 152,120 L 140,120 L 100,84 L 60,120 Z"
+      fill="#FF3B47"
+    />
+
+    <!-- 4-Pane Architectural Window -->
+    <rect x="94" y="99" width="4.8" height="4.8" fill="#FF3B47" rx="0.5" />
+    <rect x="101.2" y="99" width="4.8" height="4.8" fill="#FF3B47" rx="0.5" />
+    <rect x="94" y="106.2" width="4.8" height="4.8" fill="#FF3B47" rx="0.5" />
+    <rect x="101.2" y="106.2" width="4.8" height="4.8" fill="#FF3B47" rx="0.5" />
+  </g>
+</svg>
