@@ -1179,12 +1179,12 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
 
         {/* Studio Grid: 3D Canvas Stage (Left/Center) & Layer Spec Inspector (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: 3D Stage & Interactive Physical Controls */}
-          <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
-            {/* 3D WebGL Canvas Container - Responsive native sizing without inner scroll */}
+          {/* Left Column: 3D Stage & Interactive Physical Controls (Sticky on Desktop) */}
+          <div className="lg:col-span-7 xl:col-span-7 lg:sticky lg:top-20 z-10 flex flex-col gap-3">
+            {/* 3D WebGL Canvas Container - Compact viewing window */}
             <div
               ref={containerRef}
-              className="relative w-full h-[480px] sm:h-[560px] xl:h-[620px] rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-radial from-slate-100 via-slate-200/70 to-slate-300/80"
+              className="relative w-full h-[260px] sm:h-[300px] md:h-[330px] lg:h-[350px] xl:h-[370px] rounded-2xl overflow-hidden border border-slate-200/90 shadow-md bg-radial from-slate-100 via-slate-200/70 to-slate-300/80"
             >
               <canvas
                 ref={canvasRef}
@@ -1195,7 +1195,7 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
 
               {/* Status Badges on Stage */}
               {isCutSection && (
-                <div className="absolute left-4 top-4 bg-orange-600/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm border border-orange-400">
+                <div className="absolute left-3 top-3 bg-orange-600/95 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs border border-orange-400">
                   {currentModeConfig.cutBadge(selectedLayerIndex)}
                 </div>
               )}
@@ -1204,46 +1204,46 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
               <button
                 type="button"
                 onClick={handleResetCamera}
-                className="absolute right-4 top-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/85 hover:bg-white backdrop-blur-md border border-slate-300 text-xs font-semibold text-slate-800 shadow-xs transition-all hover:border-orange-500"
+                className="absolute right-3 top-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/85 hover:bg-white backdrop-blur-md border border-slate-300 text-[11px] font-semibold text-slate-800 shadow-xs transition-all hover:border-orange-500"
                 title="Reset Camera Angle"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
+                <RotateCcw className="w-3 h-3 text-slate-600" />
                 <span>Reset View</span>
               </button>
 
               {/* Interactive Orbit Hint */}
-              <div className="absolute left-4 bottom-4 pointer-events-none bg-slate-900/65 backdrop-blur-md text-white/90 text-[11px] font-medium px-3.5 py-1.5 rounded-xl border border-white/10 flex items-center gap-2">
-                <Compass className="w-3.5 h-3.5 text-orange-400" />
-                <span>Drag to orbit 360° · Tap layer pills to zoom &amp; inspect</span>
+              <div className="absolute left-3 bottom-3 pointer-events-none bg-slate-900/65 backdrop-blur-md text-white/90 text-[10px] font-medium px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1.5">
+                <Compass className="w-3 h-3 text-orange-400" />
+                <span>Drag to orbit 360° · Tap pills to isolate layers</span>
               </div>
             </div>
 
-            {/* Stage Controls Toolbar */}
-            <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col gap-4">
+            {/* Stage Controls Toolbar - Compact & Visible with 3D Model */}
+            <div className="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/90 shadow-xs flex flex-col gap-2.5">
               {/* Row 1: Action Toggles & Surface Color Finishes */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={handleToggleAutoExplode}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                       isAutoExploding
-                        ? 'bg-orange-50 border-orange-300 text-orange-950 shadow-xs'
+                        ? 'bg-orange-50 border-orange-300 text-orange-950 shadow-2xs'
                         : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     <Sparkles
                       className={`w-3.5 h-3.5 ${isAutoExploding ? 'text-orange-600' : 'text-slate-400'}`}
                     />
-                    <span>Animate Explode</span>
+                    <span>Animate</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleToggleCut}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                       isCutSection
-                        ? 'bg-orange-50 border-orange-300 text-orange-950 shadow-xs'
+                        ? 'bg-orange-50 border-orange-300 text-orange-950 shadow-2xs'
                         : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                     }`}
                   >
@@ -1256,38 +1256,38 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
                   <button
                     type="button"
                     onClick={handleToggleAutoSpin}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                       isAutoSpinning
-                        ? 'bg-orange-50 border-orange-300 text-orange-950 shadow-xs'
+                        ? 'bg-orange-50 border-orange-300 text-orange-950 shadow-2xs'
                         : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     <RotateCcw
                       className={`w-3.5 h-3.5 ${isAutoSpinning ? 'text-orange-600' : 'text-slate-400'}`}
                     />
-                    <span>Auto-Rotate</span>
+                    <span>Spin</span>
                   </button>
                 </div>
 
                 {/* Surface Colour Swatches */}
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Finish:
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1">
                     {FINISH_COLORS.map((c, i) => (
                       <button
                         key={c.name}
                         type="button"
                         onClick={() => handleColorChange(i)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-semibold transition-all ${
                           activeColorIdx === i
-                            ? 'border-orange-500 bg-orange-50 text-slate-900 ring-2 ring-orange-200'
+                            ? 'border-orange-500 bg-orange-50 text-slate-900 ring-1 ring-orange-300'
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                         }`}
                         title={`${c.name} finish`}
                       >
-                        <span className={`w-3.5 h-3.5 rounded-full ${c.bgClass} shadow-xs border border-black/10`} />
+                        <span className={`w-2.5 h-2.5 rounded-full ${c.bgClass} shadow-2xs border border-black/10`} />
                         <span>{c.name}</span>
                       </button>
                     ))}
@@ -1296,10 +1296,10 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
               </div>
 
               {/* Row 2: Explode Expansion Slider */}
-              <div className="flex items-center gap-4 pt-1">
+              <div className="flex items-center gap-3 pt-0.5">
                 <label
                   htmlFor="sec-explode-slider"
-                  className="text-xs font-bold uppercase tracking-wider text-slate-500 w-28 shrink-0"
+                  className="text-[11px] font-bold uppercase tracking-wider text-slate-500 w-24 shrink-0"
                 >
                   Explosion Span
                 </label>
@@ -1310,31 +1310,31 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
                   max="100"
                   value={explodeSliderVal}
                   onChange={handleSliderChange}
-                  className="flex-1 accent-orange-600 h-2 bg-slate-200 rounded-lg cursor-pointer"
+                  className="flex-1 accent-orange-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
                 />
-                <span className="text-xs font-mono font-bold text-slate-700 w-12 text-right">
+                <span className="text-xs font-mono font-bold text-slate-700 w-10 text-right">
                   {explodeSliderVal}%
                 </span>
               </div>
 
               {/* Row 3: 9-Layer Quick Pills */}
-              <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+              <div className="pt-2 border-t border-slate-100 flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Isolate Single Structural Layer:
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    Isolate Layer (1–9):
                   </span>
                   {selectedLayerIndex >= 0 && (
                     <button
                       type="button"
                       onClick={() => handleSelectLayer(-1)}
-                      className="text-xs font-semibold text-orange-600 hover:text-orange-700 underline"
+                      className="text-[11px] font-semibold text-orange-600 hover:text-orange-700 underline"
                     >
-                      Show Complete Assembly
+                      Show All Layers
                     </button>
                   )}
                 </div>
 
-                <div className="grid grid-cols-9 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-9 gap-1 sm:gap-1.5">
                   {currentModeConfig.parts.map((p, idx) => {
                     const isSelected = selectedLayerIndex === idx;
                     return (
@@ -1342,9 +1342,9 @@ export const WpcAssemblySection: React.FC<WpcAssemblySectionProps> = ({
                         key={idx}
                         type="button"
                         onClick={() => handleSelectLayer(isSelected ? -1 : idx)}
-                        className={`h-9 rounded-xl font-mono text-xs font-bold flex items-center justify-center transition-all ${
+                        className={`h-7 sm:h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center transition-all ${
                           isSelected
-                            ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-sm ring-2 ring-orange-300'
+                            ? 'bg-gradient-to-r from-orange-600 to-amber-600 text-white shadow-2xs ring-1 ring-orange-300'
                             : 'bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-950 border border-slate-200'
                         }`}
                         title={`Layer ${idx + 1}: ${p.name}`}
