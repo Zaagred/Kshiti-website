@@ -7,12 +7,14 @@ interface ProductDetailModalProps {
   product: ProductItem | null;
   onClose: () => void;
   onOpenEnquiryModal: (productName?: string) => void;
+  onInspectAnatomy?: (materialId: string) => void;
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   product,
   onClose,
   onOpenEnquiryModal,
+  onInspectAnatomy,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -187,6 +189,42 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   ))}
                 </ul>
               </div>
+
+              {/* Inspect Exploded 3D Anatomy Callout */}
+              {onInspectAnatomy && (
+                <div className="p-3.5 rounded-xl bg-gradient-to-r from-orange-50 via-rose-50 to-amber-50 border border-orange-200 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                      <Layers className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        Deconstructed Material Architecture
+                      </div>
+                      <div className="text-[11px] text-slate-500">
+                        View 3D exploded motion graphics, layer chemistry &amp; installation guide
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const text = (product.name + ' ' + product.categoryId + ' ' + product.categoryName).toLowerCase();
+                      let targetId = 'wpc-fluted';
+                      if (text.includes('spc') || text.includes('flooring') || text.includes('plank')) targetId = 'spc-flooring';
+                      else if (text.includes('marble') || text.includes('pvc sheet') || text.includes('uv')) targetId = 'pvc-marble';
+                      else if (text.includes('door') || text.includes('chaukat') || text.includes('frame')) targetId = 'wpc-doors';
+                      else if (text.includes('board') || text.includes('sheet') || text.includes('carcass')) targetId = 'wpc-boards';
+                      
+                      onClose();
+                      onInspectAnatomy(targetId);
+                    }}
+                    className="shrink-0 px-3 py-1.5 text-xs font-semibold text-orange-700 bg-white border border-orange-300 rounded-lg shadow-2xs hover:bg-orange-50 transition-colors"
+                  >
+                    Open 3D Lab &rarr;
+                  </button>
+                </div>
+              )}
 
               {/* Conversion Buttons */}
               <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3">

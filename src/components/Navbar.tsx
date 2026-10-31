@@ -19,6 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { id: 'home', label: 'Home' },
+    { id: 'assembly-view', label: '3D Assembly' },
     { id: 'catalogue', label: 'Catalogue' },
     { id: 'applications', label: 'Applications' },
     { id: 'about', label: 'About Us' },

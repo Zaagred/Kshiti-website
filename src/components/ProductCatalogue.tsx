@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, X, MessageCircle, Filter, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Search, X, MessageCircle, Filter, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
 import { PRODUCTS, PRODUCT_CATEGORIES, ProductItem } from '../data/products';
 import { getWhatsAppUrl } from '../data/businessConfig';
 
@@ -8,6 +8,7 @@ interface ProductCatalogueProps {
   onSelectCategory: (categoryId: string | null) => void;
   onOpenProductDetail: (product: ProductItem) => void;
   onOpenEnquiryModal: () => void;
+  onInspectAnatomy?: (materialId: string) => void;
 }
 
 export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
@@ -15,6 +16,7 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
   onSelectCategory,
   onOpenProductDetail,
   onOpenEnquiryModal,
+  onInspectAnatomy,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFamily, setSelectedFamily] = useState<string>('All');
@@ -313,12 +315,24 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
               We cater to bulk interior projects, resort developers, carpenters, and homeowners in Kudlur, Kushalnagar, Kodagu, and across Karnataka.
             </p>
           </div>
-          <button
-            onClick={onOpenEnquiryModal}
-            className="shrink-0 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-white hover:bg-orange-50 rounded-full transition-colors"
-          >
-            Request Custom Quotation
-          </button>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {onInspectAnatomy && (
+              <button
+                type="button"
+                onClick={() => onInspectAnatomy('wpc-fluted')}
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-orange-300 bg-orange-950/60 hover:bg-orange-900/70 border border-orange-500/50 rounded-full transition-colors"
+              >
+                <Layers className="w-3.5 h-3.5 text-orange-400" />
+                <span>Exploded 3D Anatomy</span>
+              </button>
+            )}
+            <button
+              onClick={onOpenEnquiryModal}
+              className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-white hover:bg-orange-50 rounded-full transition-colors"
+            >
+              Request Custom Quotation
+            </button>
+          </div>
         </div>
 
       </div>

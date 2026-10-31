@@ -77,8 +77,13 @@ export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
             return (
               <div
                 key={cat.id}
-                className="group relative bg-white rounded-xl p-5 border border-slate-200/80 hover:border-orange-300 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
+                className="group relative bg-white rounded-xl p-5 border border-slate-200/80 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
+                {/* Motion Graphic Shimmer sweep on hover */}
+                <div
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-orange-100/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none"
+                  aria-hidden="true"
+                />
                 <div>
                   {/* Top Bar with Icon & Material Family Tag */}
                   <div className="flex items-center justify-between gap-3 mb-4">

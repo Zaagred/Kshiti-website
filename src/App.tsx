@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { WpcAssemblySection } from './components/WpcAssemblySection';
 import { CategoryHighlights } from './components/CategoryHighlights';
 import { ProductCatalogue } from './components/ProductCatalogue';
 import { ProductDetailModal } from './components/ProductDetailModal';
@@ -30,7 +31,7 @@ export default function App() {
   // Intersection observer to track current active section on scroll
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'categories', 'catalogue', 'applications', 'about', 'contact'];
+      const sections = ['home', 'assembly-view', 'categories', 'catalogue', 'applications', 'about', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -124,6 +125,9 @@ export default function App() {
             onSelectProductById={handleSelectProductById}
           />
         </div>
+
+        {/* 3D Interactive WPC Deck & Wall Panel Exploded Assembly Studio (Inline) */}
+        <WpcAssemblySection onOpenEnquiryModal={handleOpenGeneralEnquiry} />
 
         {/* 14 Product Categories Highlighting */}
         <CategoryHighlights onSelectCategory={handleSelectCategoryFromAnywhere} />

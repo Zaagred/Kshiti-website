@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPC Deck Exploded View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config = { corePlugins: { preflight: false } };</script>
+<style>
+/* Layout: spec-sheet card. 3D stage and controls on the left, layer explainer and legend on the right; stacks on phones. */
+:root{
+  --bg:#e9ecee; --panel:#f8f9fa; --stage:#d7dde0; --stage-hi:#e9eef0;
+  --fg:#171c20; --muted:#55616a; --line:#cbd2d6;
+  --accent:#9a5a1f; --accent-fg:#ffffff; --accent-soft:#f0e1d1; --focus:#1f6fb2;
+  --font-display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101417; --panel:#1a2024; --stage:#1e272d; --stage-hi:#2b363e;
+    --fg:#e6eaed; --muted:#9aa6af; --line:#2f3a42;
+    --accent:#e3a465; --accent-fg:#1a1208; --accent-soft:#3a2b1c; --focus:#6bb2ee;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101417; --panel:#1a2024; --stage:#1e272d; --stage-hi:#2b363e;
+  --fg:#e6eaed; --muted:#9aa6af; --line:#2f3a42;
+  --accent:#e3a465; --accent-fg:#1a1208; --accent-soft:#3a2b1c; --focus:#6bb2ee;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.5 var(--font-body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:20px 28px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,p,dl,dd,dt,ol{margin:0;padding:0}
+ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.eyebrow{font:500 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(32px,5.4vw,46px)/1 var(--font-display);letter-spacing:.015em;text-transform:uppercase;text-wrap:balance}
+.strip dt{font:500 11px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.strip dd{font:500 15px/1.3 var(--font-mono);margin-top:5px;font-variant-numeric:tabular-nums}
+
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.seg button{height:34px;padding:0 18px;border-radius:7px;font:600 14px/1 var(--font-body);transition:background .15s}
+.seg button:hover{background:var(--accent-soft)}
+.seg button[aria-checked="true"]{background:var(--accent);color:var(--accent-fg)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.lbl{font:600 12px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.stage{height:clamp(360px,60vw,560px);border:1px solid var(--line);border-radius:10px;
+  background:radial-gradient(ellipse at 50% 90%, var(--stage-hi), var(--stage) 72%)}
+.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+.stage canvas:active{cursor:grabbing}
+.hint{position:absolute;left:12px;bottom:10px;font:400 12px/1.3 var(--font-mono);color:var(--muted);pointer-events:none;max-width:70%}
+.badge{position:absolute;left:12px;top:12px;max-width:62%;font:500 12px/1.35 var(--font-mono);padding:5px 9px;border-radius:6px;background:var(--accent-soft);color:var(--fg);border:1px solid var(--accent);pointer-events:none}
+.stagebtn{position:absolute;right:12px;top:12px;height:30px;padding:0 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font:500 12px/1 var(--font-body)}
+.stagebtn:hover{border-color:var(--accent)}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+
+.mk{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;z-index:2;
+  font:500 12px/24px var(--font-mono);text-align:center;background:var(--panel);color:var(--fg);
+  border:1px solid var(--muted);transform:translate(-50%,-50%);transition:opacity .2s,background .15s}
+.mk:hover{border-color:var(--accent)}
+.mk.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.mk.dim{opacity:.3}
+
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);font-weight:500;font-size:14px;transition:background .15s,border-color .15s}
+.btn::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.btn[aria-pressed="true"]::before{background:var(--accent);border-color:var(--accent)}
+
+input[type=range]{accent-color:var(--accent);height:28px;margin:0}
+
+.swatch{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px;font-weight:500}
+.swatch i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.35);display:block}
+.swatch:hover{border-color:var(--accent)}
+.swatch[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+.pill{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:500 13px/1 var(--font-mono);text-align:center;transition:background .15s,border-color .15s}
+.pill:hover{border-color:var(--accent)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.link{font:500 13px/1 var(--font-body);color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+#info h2{font:700 28px/1.05 var(--font-display);letter-spacing:.02em;text-transform:uppercase;margin-top:8px;text-wrap:balance}
+#info .body{margin-top:10px;max-width:62ch}
+.specs{margin-top:14px;border-top:1px solid var(--line)}
+.specs>div{display:grid;grid-template-columns:minmax(78px,30%) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.specs dt{font:500 11px/1.6 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.specs dd{font-size:14px}
+.note{margin-top:12px;font-size:12px;color:var(--muted)}
+.step{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:500 13px/1 var(--font-body)}
+.step:hover{border-color:var(--accent)}
+
+.row{display:grid;grid-template-columns:22px 12px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.row:hover{border-color:var(--line)}
+.row[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.row .n{font:500 12px/1 var(--font-mono);color:var(--muted)}
+.row .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.4);display:block}
+.row .nm{font-size:14px;font-weight:500;min-width:0}
+.row .sp{font:400 12px/1.2 var(--font-mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+
+.tip{position:absolute;z-index:30;pointer-events:none;background:var(--fg);color:var(--bg);padding:4px 9px;border-radius:5px;font:500 12px/1.3 var(--font-body);white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="app" class="relative mx-auto w-full max-w-[1120px]">
+  <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pb-4">
+    <div class="grid min-w-0 justify-items-start gap-2.5">
+      <p class="eyebrow">Exploded view · 9 layers</p>
+      <h1 id="h1">WPC Deck Assembly</h1>
+      <div id="modes" class="seg mt-1" role="radiogroup" aria-label="Assembly type"></div>
+    </div>
+    <dl id="strip" class="strip flex flex-wrap gap-x-7 gap-y-3"></dl>
+  </header>
+
+  <main class="grid items-start gap-4 min-[960px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="grid min-w-0 gap-3">
+      <div id="stage" class="stage relative overflow-hidden">
+        <canvas id="cv" tabindex="0" aria-label="3D model of the assembly. Drag or use the arrow keys to rotate."></canvas>
+        <div id="badge" class="badge" hidden></div>
+        <button id="bReset" class="stagebtn" title="Return to the default angle">Reset view</button>
+        <p class="hint">Drag to orbit · tap a number to isolate a layer</p>
+      </div>
+
+      <section class="panel grid gap-4" aria-label="Model controls">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Toggles">
+          <button id="bAuto" class="btn" aria-pressed="true" title="Cycle the explosion open and closed">Animate explode</button>
+          <button id="bCut" class="btn" aria-pressed="false" title="Slice through the model to show the hollow chambers and fixings">Cut section</button>
+          <button id="bSpin" class="btn" aria-pressed="true" title="Turn slow continuous rotation on or off">Auto-rotate</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="exp" class="lbl w-[4.5rem] shrink-0">Explode</label>
+          <input id="exp" type="range" min="0" max="100" value="70" class="min-w-0 grow" title="Drag to pull the layers apart">
+          <output id="expVal" class="mono w-11 shrink-0 text-right text-sm" for="exp">70%</output>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span id="colLbl" class="lbl w-[4.5rem] shrink-0">Colour</span>
+          <div id="colors" class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="colLbl"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Layer selector">
+        <div class="flex items-center justify-between pb-3">
+          <h2 class="lbl">Isolate a layer</h2>
+          <button id="bAll" class="link">Show all</button>
+        </div>
+        <div id="pills" class="grid grid-cols-9 gap-1.5" role="group" aria-label="Layers 1 to 9"></div>
+      </section>
+    </div>
+
+    <div class="grid min-w-0 gap-3">
+      <section id="info" class="panel" aria-live="polite">
+        <div class="flex items-center justify-between gap-3">
+          <p id="infoTag" class="eyebrow"></p>
+          <div class="flex gap-2">
+            <button id="bPrev" class="step" title="Previous layer">Prev</button>
+            <button id="bNext" class="step" title="Next layer">Next</button>
+          </div>
+        </div>
+        <h2 id="infoName"></h2>
+        <p id="infoText" class="body"></p>
+        <dl id="infoSpecs" class="specs"></dl>
+        <p class="note">Typical values. Check your maker's installation guide before you build.</p>
+      </section>
+
+      <section class="panel" aria-label="Legend">
+        <h2 class="lbl pb-2">Legend, bottom to top</h2>
+        <ol id="legend" class="grid gap-1"></ol>
+      </section>
+    </div>
+  </main>
+
+  <div id="tip" class="tip" hidden></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const DECK_PARTS = [
+ {name:'Gravel base', short:'100 mm bed', sw:'#77716a',
+  text:'Compacted crushed stone under the whole deck. It drains rain away from the frame and gives every pedestal a firm, level footing.',
+  specs:[['Material','20–40 mm crushed stone'],['Depth','100 mm, compacted'],['Fall','1–2% away from the house']]},
+ {name:'Adjustable pedestals', short:'12 supports', sw:'#3d3f42',
+  text:'Screw-adjust supports that carry the joists. Turning the threaded stem levels the frame and sets the drainage fall without shims.',
+  specs:[['Count here','12, three under each joist'],['Adjusts by','Turning the threaded stem'],['Base','Wide disc spreads load on the gravel']]},
+ {name:'Hollow joists', short:'50 × 40 mm', sw:'#b9bcc0',
+  text:'The structural frame. Joists run across the boards, so each board is held at every joist it crosses. The hollow section keeps weight down.',
+  specs:[['Section','50 × 40 mm hollow'],['Material','Aluminium or WPC'],['Centres','110 mm shown. Real spacing follows the maker\'s span table.']]},
+ {name:'Joist tape', short:'30 mm strip', sw:'#2b2d30',
+  text:'Self-adhesive strip along the top of each joist. It keeps water off the joist and cushions the boards so they do not squeak.',
+  specs:[['Width','30 mm, centred on the joist'],['Material','Butyl or bitumen, self-adhesive'],['Job','Shield the joist, cushion the board']]},
+ {name:'Hidden clips', short:'12 T-clips', sw:'#4b4f55',
+  text:'Each clip stands in the gap between two boards. Its flanges slide into the side slots of both boards, so the surface has no visible fixings.',
+  specs:[['Type','T-clip: plate, stem, two flanges'],['Gap set','6 mm between boards'],['Count here','12, one per gap on each joist']]},
+ {name:'Clip screws', short:'24 screws', sw:'#d0d2d6',
+  text:'Stainless screws that fix each clip to the joist. Two go through every clip plate, then through the tape and into the joist wall.',
+  specs:[['Count here','24, two per clip'],['Material','Stainless steel'],['Fixes through','Clip plate, tape, joist wall']]},
+ {name:'Hollow WPC boards', short:'140 × 25 mm ×4', sw:'board',
+  text:'Wood flour and polymer extruded as a hollow profile with three chambers. The ridged top gives grip and hides scratches, and the side slots take the clip flanges.',
+  specs:[['Profile','140 × 25 mm, three chambers'],['Top face','13 ridges for grip'],['Side slots','Hold the clip flanges'],['Count here','4 boards']]},
+ {name:'Fascia board', short:'600 × 45 mm', sw:'board',
+  text:'Edge trim that hides the raw board ends and the outer joist. It gives the deck a finished border.',
+  specs:[['Size here','600 × 45 × 8 mm'],['Covers','Board ends and the outer joist'],['Colour','Matches the boards']]},
+ {name:'Fascia screws', short:'5 screws', sw:'#d0d2d6',
+  text:'Screws that hold the fascia to the outer joist. They sit in a straight line along the face of the trim.',
+  specs:[['Count here','5, 125 mm apart'],['Material','Stainless steel'],['Fixes into','Outer joist']]}
+];
+
+const WALL_PARTS = [
+ {name:'Masonry wall', short:'Brick or block', sw:'#9a6b52',
+  text:'The structure the cladding hangs from: brick, block or concrete. It must be sound, dry and reasonably flat before you fix anything to it.',
+  specs:[['Substrate','Brick, block or concrete'],['Prepare','Remove loose render, fix any damp first'],['Flatness','Flat enough for battens to sit true']]},
+ {name:'Breather membrane', short:'Breathable sheet', sw:'#5d7f9a',
+  text:'A water-resistant sheet over the wall that still lets vapour out. Any water that gets behind the panels stays off the masonry, and the wall can dry.',
+  specs:[['Material','Breathable polymer membrane'],['Laps','Overlap joints about 100 mm, shingle-style'],['Held by','The battens fixed over it']]},
+ {name:'Wall plugs', short:'9 plugs', sw:'#d9d2c3',
+  text:'Expanding plugs set into drilled holes in the masonry. They give the batten screws something solid to bite into.',
+  specs:[['Count here','9, three per batten'],['Drilling','Hole slightly deeper than the plug'],['Material','Nylon expansion plug']]},
+ {name:'Battens', short:'3 × 40 × 25 mm', sw:'#b9bcc0',
+  text:'Vertical hollow battens that make a flat, level frame and leave an air cavity behind the panels. The cavity lets moisture drain and dry.',
+  specs:[['Section','40 × 25 mm hollow'],['Material','Aluminium or WPC'],['Cavity','25 mm ventilated air gap'],['Spacing','150 mm shown. Real spacing follows the panel maker\'s table.']]},
+ {name:'Batten screws', short:'9 screws', sw:'#d0d2d6',
+  text:'Screws that pass through each batten and the membrane into a plug. They pull the batten tight to the wall.',
+  specs:[['Count here','9, three per batten'],['Material','Stainless or coated steel'],['Fixes into','Wall plug in the masonry']]},
+ {name:'Panel clips', short:'9 clips', sw:'#4b4f55',
+  text:'Hidden clips on each batten. A barb on every clip slips into the slot on the back of a panel, so the front face has no fixings.',
+  specs:[['Count here','9, one per batten per panel'],['Engages','Back slot near the panel\'s lower edge'],['Material','Plastic or stainless steel']]},
+ {name:'Clip screws', short:'9 screws', sw:'#d0d2d6',
+  text:'One screw through each clip plate into the batten. They hold the clips in place while you push the panel on.',
+  specs:[['Count here','9, one per clip'],['Material','Stainless steel'],['Fixes into','Batten front wall']]},
+ {name:'WPC wall panels', short:'144 × 24 mm ×3', sw:'board',
+  text:'Hollow WPC cladding boards with a tongue on top and a groove below. Each board locks into the one beneath it, and the fluted face gives a shadow line.',
+  specs:[['Profile','144 × 24 mm, two chambers'],['Joint','Tongue and groove, no visible gap'],['Face','5 flutes'],['Count here','3 panels']]},
+ {name:'Corner trim', short:'2 trims', sw:'board',
+  text:'L-shaped trim that caps the panel ends. It hides the cut edges and keeps water out of the chambers.',
+  specs:[['Shape','L section with a 13 mm return on the face'],['Count here','2, one at each end'],['Fixed with','Adhesive or concealed screws']]}
+];
+
+const MODES = {
+  deck:{
+    label:'Deck', h1:'WPC Deck Assembly',
+    strip:[['Board','140 × 25 mm'],['Clip gap','6 mm'],['Joist','50 × 40 hollow']],
+    parts:DECK_PARTS,
+    overview:{
+      name:'Nine layers, bottom to top',
+      text:'Slide Explode to pull the assembly apart, or let it animate. Pick a number to isolate one layer and see what it does. Cut section slices through the third joist so you can look inside the hollow parts.',
+      specs:[['Load path','Boards, clips, joists, pedestals, gravel'],['Water path','Rain drains through the 6 mm gaps and off the tape'],['Fixings','Clips and screws stay out of sight on the walking surface']]
+    },
+    cutNote:'Cut through joist 3. The fascia is hidden until you isolate layer 8 or 9.',
+    cutTitle:'Slice through the third joist to show the hollow chambers and clip placement',
+    badge:sel => sel >= 7 ? 'Section cut at joist 3' : 'Section cut at joist 3 · fascia hidden'
+  },
+  wall:{
+    label:'Wall panel', h1:'WPC Wall Panel Assembly',
+    strip:[['Panel','144 × 24 mm'],['Batten','40 × 25 hollow'],['Air gap','25 mm']],
+    parts:WALL_PARTS,
+    overview:{
+      name:'Nine layers, wall to trim',
+      text:'Slide Explode to pull the assembly apart along its depth, from the masonry out to the trim. Pick a number to isolate one layer. Cut section slices through the centre batten so you can see the panel profile, the clip slot and the air cavity.',
+      specs:[['Support path','Panels, clips, battens, plugs, masonry'],['Water path','Down the cavity behind the panels and out at the bottom'],['Cavity','25 mm air gap behind the panels']]
+    },
+    cutNote:'Cut through the centre batten. Rotate to look at the panel profile from the side.',
+    cutTitle:'Slice through the centre batten to show the panel profile, clip slot and air cavity',
+    badge:() => 'Section cut through the centre batten'
+  }
+};
+const COLORS = [{n:'Teak',c:'#b07a45'},{n:'Grey',c:'#8d8d88'},{n:'Walnut',c:'#5b4030'}];
+
+const state = {mode:'deck', sel:-1, auto:!REDUCE, spin:!REDUCE, cut:false, Et:70, phase:1.98, colorIdx:0};
+let MODE = MODES.deck;
+let scene3 = null;
+
+/* ---------- UI ---------- */
+const tip = $('#tip'), app = $('#app'), stage = $('#stage');
+function showTip(el, text){
+  const a = app.getBoundingClientRect(), r = el.getBoundingClientRect();
+  tip.textContent = text; tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = r.left - a.left + r.width/2 - w/2;
+  x = Math.max(0, Math.min(a.width - w, x));
+  let y = r.top - a.top - h - 6;
+  if (y < 0) y = r.bottom - a.top + 6;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip(){ tip.hidden = true; }
+function bindTip(el, getText){
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(el, getText()); });
+  el.addEventListener('pointerleave', hideTip);
+  el.addEventListener('focus', () => { if (el.matches(':focus-visible')) showTip(el, getText()); });
+  el.addEventListener('blur', hideTip);
+  el.addEventListener('click', () => { if (matchMedia('(hover: none)').matches) hideTip(); });
+}
+
+const pillsEl = $('#pills'), legendEl = $('#legend');
+const pills = [], rows = [], markers = [];
+for (let i = 0; i < 9; i++){
+  const b = document.createElement('button');
+  b.className = 'pill'; b.textContent = i + 1; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => select(state.sel === i ? -1 : i);
+  bindTip(b, () => (i + 1) + '. ' + MODE.parts[i].name);
+  pillsEl.appendChild(b); pills.push(b);
+
+  const li = document.createElement('li');
+  const r = document.createElement('button');
+  r.className = 'row'; r.setAttribute('aria-pressed', 'false');
+  r.innerHTML = '<span class="n"></span><span class="dot"></span><span class="nm"></span><span class="sp"></span>';
+  r.children[0].textContent = i + 1;
+  r.onclick = () => select(state.sel === i ? -1 : i);
+  li.appendChild(r); legendEl.appendChild(li); rows.push(r);
+
+  const m = document.createElement('button');
+  m.className = 'mk'; m.textContent = i + 1; m.hidden = true;
+  m.onclick = () => select(state.sel === i ? -1 : i);
+  bindTip(m, () => MODE.parts[i].name);
+  stage.appendChild(m); markers.push(m);
+}
+
+const colorsEl = $('#colors'), swatches = [];
+COLORS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'swatch'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+  b.title = c.n + ' panels, boards and trim';
+  b.innerHTML = '<i></i><span></span>';
+  b.children[0].style.background = c.c; b.children[1].textContent = c.n;
+  b.onclick = () => setColor(i);
+  colorsEl.appendChild(b); swatches.push(b);
+});
+function paintBoardDots(){
+  MODE.parts.forEach((p, k) => { if (p.sw === 'board') rows[k].children[1].style.background = COLORS[state.colorIdx].c; });
+}
+function setColor(i){
+  state.colorIdx = i;
+  swatches.forEach((b, k) => b.setAttribute('aria-checked', k === i ? 'true' : 'false'));
+  paintBoardDots();
+  if (scene3) scene3.setColor(COLORS[i].c);
+}
+
+const modesEl = $('#modes'), modeBtns = {};
+Object.keys(MODES).forEach(key => {
+  const b = document.createElement('button');
+  b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', key === state.mode ? 'true' : 'false');
+  b.textContent = MODES[key].label;
+  b.onclick = () => setMode(key);
+  modesEl.appendChild(b); modeBtns[key] = b;
+});
+
+function paintMode(){
+  $('#h1').textContent = MODE.h1;
+  const strip = $('#strip'); strip.textContent = '';
+  MODE.strip.forEach(s => {
+    const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = s[0]; dd.textContent = s[1]; d.appendChild(dt); d.appendChild(dd); strip.appendChild(d);
+  });
+  MODE.parts.forEach((p, i) => {
+    const label = 'Layer ' + (i + 1) + ': ' + p.name;
+    pills[i].setAttribute('aria-label', label);
+    markers[i].setAttribute('aria-label', label);
+    rows[i].children[1].style.background = p.sw === 'board' ? COLORS[state.colorIdx].c : p.sw;
+    rows[i].children[2].textContent = p.name;
+    rows[i].children[3].textContent = p.short;
+  });
+  $('#bCut').title = MODE.cutTitle;
+  Object.keys(modeBtns).forEach(k => modeBtns[k].setAttribute('aria-checked', k === state.mode ? 'true' : 'false'));
+}
+
+function paintInfo(){
+  const i = state.sel;
+  const d = i < 0 ? MODE.overview : MODE.parts[i];
+  $('#infoTag').textContent = i < 0 ? 'Overview' : 'Layer ' + (i + 1) + ' of 9';
+  $('#infoName').textContent = d.name;
+  $('#infoText').textContent = d.text;
+  const dl = $('#infoSpecs'); dl.textContent = '';
+  const specs = d.specs.slice();
+  if (state.cut && i < 0) specs.push(['Section', MODE.cutNote]);
+  specs.forEach(s => {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = s[0]; dd.textContent = s[1];
+    row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+  });
+}
+function paintBadge(){
+  const b = $('#badge');
+  b.hidden = !state.cut;
+  b.textContent = MODE.badge(state.sel);
+}
+function paintToggles(){
+  $('#bAuto').setAttribute('aria-pressed', state.auto);
+  $('#bSpin').setAttribute('aria-pressed', state.spin);
+  $('#bCut').setAttribute('aria-pressed', state.cut);
+}
+function select(i){
+  state.sel = i;
+  pills.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  rows.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  markers.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('dim', i >= 0 && k !== i); });
+  paintInfo(); paintBadge();
+  if (scene3) scene3.select(i);
+}
+function setMode(key){
+  if (key === state.mode) return;
+  state.mode = key; MODE = MODES[key];
+  paintMode();
+  select(-1);
+  if (scene3) { scene3.setMode(key); scene3.view(state.cut ? 'cut' : 'default'); }
+}
+function step(d){ select(state.sel < 0 ? (d > 0 ? 0 : 8) : (state.sel + d + 9) % 9); }
+
+$('#bAll').onclick = () => select(-1);
+$('#bPrev').onclick = () => step(-1);
+$('#bNext').onclick = () => step(1);
+$('#bAuto').onclick = () => { state.auto = !state.auto; if (!state.auto) state.Et = +$('#exp').value; paintToggles(); };
+$('#bSpin').onclick = () => { state.spin = !state.spin; paintToggles(); };
+$('#bCut').onclick = () => {
+  state.cut = !state.cut;
+  if (state.cut) { state.spin = false; if (scene3) scene3.view('cut'); }
+  paintToggles(); paintBadge(); paintInfo();
+  if (scene3) scene3.applyClip();
+};
+$('#bReset').onclick = () => { if (scene3) scene3.view(state.cut ? 'cut' : 'default'); };
+$('#exp').addEventListener('input', e => { state.auto = false; state.Et = +e.target.value; paintToggles(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') select(-1); });
+
+/* ---------- 3D ---------- */
+function boot3D(){
+  const THREE = window.THREE;
+  if (!THREE) throw new Error('Three.js did not load');
+  const cv = $('#cv');
+  const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.localClippingEnabled = true;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(38, 1, 1, 6000);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const d1 = new THREE.DirectionalLight(0xffffff, 0.85); d1.position.set(300, 600, 400); scene.add(d1);
+  const d2 = new THREE.DirectionalLight(0xffffff, 0.3); d2.position.set(-400, 150, -300); scene.add(d2);
+
+  function noiseTex(base, n, dot, lines){
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < n; i++){ const v = 140 + Math.random() * 115 | 0; g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.5)'; g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * dot, 1 + Math.random() * dot); }
+    for (let i = 0; i < lines; i++){ g.fillStyle = 'rgba(70,60,50,0.16)'; g.fillRect(0, Math.random() * 256, 256, 1); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  }
+  function brickTex(){
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'); g.fillStyle = '#b9b3a6'; g.fillRect(0, 0, 256, 256);
+    for (let r = 0; r < 4; r++){
+      const off = r % 2 ? 64 : 0;
+      for (let b = -1; b < 3; b++){
+        const x = b * 128 + off, y = r * 64;
+        const rr = 150 + Math.random() * 30 | 0, gg = 78 + Math.random() * 20 | 0, bb = 60 + Math.random() * 18 | 0;
+        g.fillStyle = 'rgb(' + rr + ',' + gg + ',' + bb + ')';
+        g.fillRect(x + 2, y + 2, 124, 60);
+      }
+    }
+    for (let i = 0; i < 1800; i++){ g.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.12) + ')'; g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 2); return t;
+  }
+  const woodTex = noiseTex('#e6e3dc', 2600, 2.5, 40); woodTex.repeat.set(0.02, 0.02);
+  const woodBox = woodTex.clone(); woodBox.needsUpdate = true; woodBox.repeat.set(10, 1);
+  const gravTex = noiseTex('#cfcac2', 3500, 5, 0); gravTex.repeat.set(7, 5);
+
+  const DS = THREE.DoubleSide;
+  const M = o => { o.side = DS; if (o.roughness === undefined) o.roughness = 0.7; return new THREE.MeshStandardMaterial(o); };
+
+  const root = new THREE.Group(); scene.add(root);
+
+  /* Builds one assembly: 9 layer groups inside a pivot group. */
+  function newAssembly(layerMats, cfg){
+    const pivot = new THREE.Group(); root.add(pivot);
+    const L = layerMats.map(() => { const g = new THREE.Group(); pivot.add(g); return g; });
+    layerMats.forEach((a, k) => a.forEach(m => { m.userData.k = k; }));
+    const a = Object.assign({pivot, L, layerMats, allMats:layerMats.reduce((x, y) => x.concat(y), [])}, cfg);
+    a.add = (k, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); L[k].add(m); return m; };
+    a.plane = new THREE.Plane(cfg.planeNormal.clone(), cfg.planeConst);
+    a.localPlane = new THREE.Plane(cfg.planeNormal.clone(), cfg.planeConst);
+    return a;
+  }
+
+  /* ---- Deck ---- */
+  function makeDeck(){
+    const mGround = M({color:0x77716a, map:gravTex, roughness:1});
+    const mPed = M({color:0x3d3f42, roughness:0.6, metalness:0.3});
+    const mPedS = M({color:0xc6c9cd, roughness:0.35, metalness:0.8});
+    const mJoist = M({color:0xb9bcc0, roughness:0.4, metalness:0.6});
+    const mTape = M({color:0x2b2d30, roughness:0.9});
+    const mClip = M({color:0x4b4f55, roughness:0.55});
+    const mClipS = M({color:0xd0d2d6, roughness:0.3, metalness:0.85});
+    const mBoard = M({color:0xb07a45, map:woodTex, roughness:0.85});
+    const mFas = M({color:0xb07a45, map:woodBox, roughness:0.85});
+    const mFasG = M({color:0x2a2018, roughness:1});
+    const mFasS = M({color:0xd0d2d6, roughness:0.3, metalness:0.85});
+    const a = newAssembly([[mGround],[mPed,mPedS],[mJoist],[mTape],[mClip],[mClipS],[mBoard],[mFas,mFasG],[mFasS]], {
+      axis:'y',
+      OFF:[0, 0.45, 0.9, 1.3, 1.7, 2.1, 2.6, 3.2, 3.7],
+      ANCH:[[300,-100,190],[220,-58,165],[307,-36.5,165],[300,-15,55],[-146,-5,165],[146,-12,171.5],[219,12.5,190],[300,-10,198],[-250,-10,198.75]],
+      planeNormal:new THREE.Vector3(0, 0, -1), planeConst:55,
+      cutBeyond:[7, 8],
+      boardMats:[mBoard, mFas],
+      views:{default:{ry:-0.7, tilt:0.42}, cut:{ry:-0.3, tilt:0.3}}
+    });
+    const add = a.add;
+    const NB = 4, PITCH = 146, BLEN = 380, JZ = [-165, -55, 55, 165], JLEN = 614;
+
+    add(0, new THREE.BoxGeometry(700, 12, 460), mGround, 0, -100.5, 0);
+
+    const gDisc = new THREE.CylinderGeometry(30, 30, 4, 28), gStem = new THREE.CylinderGeometry(8, 8, 30, 16),
+          gHead = new THREE.CylinderGeometry(24, 24, 4, 28), gNut = new THREE.CylinderGeometry(13, 13, 6, 6);
+    JZ.forEach(z => [-220, 0, 220].forEach(x => {
+      add(1, gDisc, mPed, x, -92.5, z); add(1, gHead, mPed, x, -58.5, z);
+      add(1, gStem, mPedS, x, -75.5, z); add(1, gNut, mPedS, x, -84, z);
+    }));
+
+    const js = new THREE.Shape(); js.moveTo(-25, -20); js.lineTo(25, -20); js.lineTo(25, 20); js.lineTo(-25, 20); js.closePath();
+    const jh = new THREE.Path(); jh.moveTo(-20, -15); jh.lineTo(20, -15); jh.lineTo(20, 15); jh.lineTo(-20, 15); jh.closePath(); js.holes.push(jh);
+    const jg = new THREE.ExtrudeGeometry(js, {depth:JLEN, bevelEnabled:false}); jg.translate(0, 0, -JLEN / 2); jg.rotateY(Math.PI / 2);
+    JZ.forEach(z => add(2, jg, mJoist, 0, -36.5, z));
+
+    const tg = new THREE.BoxGeometry(JLEN - 4, 2, 30);
+    JZ.forEach(z => add(3, tg, mTape, 0, -15.5, z));
+
+    const gPlate = new THREE.BoxGeometry(22, 2, 16), gStemC = new THREE.BoxGeometry(4, 9.5, 6), gFlange = new THREE.BoxGeometry(14, 4, 6);
+    const gSH = new THREE.CylinderGeometry(2.3, 2.3, 1.5, 14), gSS = new THREE.CylinderGeometry(1.2, 1.2, 10.5, 10);
+    JZ.forEach(z => [-146, 0, 146].forEach(x => {
+      add(4, gPlate, mClip, x, -13.5, z); add(4, gStemC, mClip, x, -7.75, z); add(4, gFlange, mClip, x, -1, z);
+      [-6.5, 6.5].forEach(dz => { add(5, gSH, mClipS, x, -11.75, z + dz); add(5, gSS, mClipS, x, -17.75, z + dz); });
+    }));
+
+    const s = new THREE.Shape();
+    [[-70,-12.5],[70,-12.5],[70,-3],[66,-3],[66,1],[70,1],[70,12.5],[-70,12.5],[-70,1],[-66,1],[-66,-3],[-70,-3]]
+      .forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]));
+    s.closePath();
+    [-59, -16, 27].forEach(x => { const p = new THREE.Path(); p.moveTo(x, -7.5); p.lineTo(x + 32, -7.5); p.lineTo(x + 32, 7.5); p.lineTo(x, 7.5); p.closePath(); s.holes.push(p); });
+    const bg = new THREE.ExtrudeGeometry(s, {depth:BLEN, bevelEnabled:false}); bg.translate(0, 0, -BLEN / 2);
+    const rg = new THREE.BoxGeometry(3, 1.6, BLEN);
+    for (let i = 0; i < NB; i++){
+      const bx = (i - 1.5) * PITCH;
+      add(6, bg, mBoard, bx, 0, 0);
+      for (let x = -60; x <= 60; x += 10) add(6, rg, mBoard, bx + x, 13.3, 0);
+    }
+
+    const FZ = BLEN / 2 + 4;
+    add(7, new THREE.BoxGeometry(600, 45, 8), mFas, 0, -10, FZ);
+    [2, -8].forEach(y => add(7, new THREE.BoxGeometry(596, 1.2, 0.6), mFasG, 0, y, FZ + 4.1));
+    const gFH = new THREE.CylinderGeometry(3.5, 3.5, 1.5, 14); gFH.rotateX(Math.PI / 2);
+    const gFS = new THREE.CylinderGeometry(1.6, 1.6, 22, 10); gFS.rotateX(Math.PI / 2);
+    [-250, -125, 0, 125, 250].forEach(x => { add(8, gFH, mFasS, x, -10, FZ + 4.75); add(8, gFS, mFasS, x, -10, FZ - 7); });
+    return a;
+  }
+
+  /* ---- Wall panel: wall normal is +z, layers explode out along z ---- */
+  function makeWall(){
+    const bt = brickTex();
+    const mWall = M({color:0xffffff, map:bt, roughness:0.95});
+    const mMem = M({color:0x5d7f9a, roughness:0.5});
+    const mPlug = M({color:0xd9d2c3, roughness:0.6});
+    const mBat = M({color:0xb9bcc0, roughness:0.4, metalness:0.6});
+    const mScrB = M({color:0xd0d2d6, roughness:0.3, metalness:0.85});
+    const mClipW = M({color:0x4b4f55, roughness:0.55});
+    const mScrC = M({color:0xd0d2d6, roughness:0.3, metalness:0.85});
+    const mPanel = M({color:0xb07a45, map:woodTex, roughness:0.85});
+    const mTrim = M({color:0xb07a45, map:woodTex, roughness:0.85});
+    const a = newAssembly([[mWall],[mMem],[mPlug],[mBat],[mScrB],[mClipW],[mScrC],[mPanel],[mTrim]], {
+      axis:'z',
+      OFF:[0, 0.5, 1.0, 1.6, 2.3, 2.9, 3.4, 4.0, 4.6],
+      ANCH:[[225,235,-20],[225,235,1],[150,144,-10],[150,215,15],[150,144,30],[150,84,32],[158,84,30.5],[210,144,55],[213,0,44]],
+      planeNormal:new THREE.Vector3(-1, 0, 0), planeConst:0,
+      cutBeyond:[],
+      boardMats:[mPanel, mTrim],
+      views:{default:{ry:-0.85, tilt:0.3}, cut:{ry:-1.25, tilt:0.2}}
+    });
+    const add = a.add;
+    const BX = [-150, 0, 150], SY = [-144, 0, 144];
+
+    // 1 wall
+    add(0, new THREE.BoxGeometry(460, 500, 40), mWall, 0, 0, -20);
+    // 2 membrane
+    add(1, new THREE.BoxGeometry(460, 500, 1.5), mMem, 0, 0, 0.8);
+    // 3 plugs
+    const gPB = new THREE.CylinderGeometry(4, 4, 29, 14); gPB.rotateX(Math.PI / 2);
+    const gPH = new THREE.CylinderGeometry(6, 6, 1, 16); gPH.rotateX(Math.PI / 2);
+    BX.forEach(x => SY.forEach(y => { add(2, gPB, mPlug, x, y, -14.5); add(2, gPH, mPlug, x, y, 2); }));
+    // 4 battens (hollow, vertical)
+    const bs = new THREE.Shape(); bs.moveTo(-20, -12.5); bs.lineTo(20, -12.5); bs.lineTo(20, 12.5); bs.lineTo(-20, 12.5); bs.closePath();
+    const bh = new THREE.Path(); bh.moveTo(-16, -8.5); bh.lineTo(16, -8.5); bh.lineTo(16, 8.5); bh.lineTo(-16, 8.5); bh.closePath(); bs.holes.push(bh);
+    const bgm = new THREE.ExtrudeGeometry(bs, {depth:440, bevelEnabled:false}); bgm.translate(0, 0, -220); bgm.rotateX(Math.PI / 2);
+    BX.forEach(x => add(3, bgm, mBat, x, 0, 15.5));
+    // 5 batten screws
+    const gBH = new THREE.CylinderGeometry(4.5, 4.5, 2, 16); gBH.rotateX(Math.PI / 2);
+    const gBS = new THREE.CylinderGeometry(2, 2, 40, 10); gBS.rotateX(Math.PI / 2);
+    BX.forEach(x => SY.forEach(y => { add(4, gBH, mScrB, x, y, 29); add(4, gBS, mScrB, x, y, 8); }));
+    // 6 clips, 7 clip screws
+    const gCP = new THREE.BoxGeometry(24, 16, 2), gCR = new THREE.BoxGeometry(8, 4, 5);
+    const gCH = new THREE.CylinderGeometry(2.5, 2.5, 1, 14); gCH.rotateX(Math.PI / 2);
+    const gCS = new THREE.CylinderGeometry(1.2, 1.2, 12, 10); gCS.rotateX(Math.PI / 2);
+    BX.forEach(x => SY.forEach(yc => {
+      const y = yc - 60;
+      add(5, gCP, mClipW, x, y, 29); add(5, gCR, mClipW, x, y, 32.5);
+      add(6, gCH, mScrC, x + 8, y, 30.5); add(6, gCS, mScrC, x + 8, y, 24);
+    }));
+    // 8 panels: tongue and groove, two chambers, back slot, fluted face
+    const prof = [[0,-72],[8,-72],[8,-66],[14,-66],[14,-72],[24,-72],[24,72],[14,72],[14,78],[8,78],[8,72],[0,72],[0,-56],[4,-56],[4,-64],[0,-64]];
+    const ps = new THREE.Shape();
+    prof.forEach((p, i) => i ? ps.lineTo(-p[0], p[1]) : ps.moveTo(-p[0], p[1]));
+    ps.closePath();
+    [[-60,-4],[4,60]].forEach(h => {
+      const p = new THREE.Path(); p.moveTo(-6, h[0]); p.lineTo(-20, h[0]); p.lineTo(-20, h[1]); p.lineTo(-6, h[1]); p.closePath(); ps.holes.push(p);
+    });
+    const pg = new THREE.ExtrudeGeometry(ps, {depth:420, bevelEnabled:false}); pg.translate(0, 0, -210); pg.rotateY(Math.PI / 2);
+    const rib = new THREE.BoxGeometry(396, 6, 1.6);
+    SY.forEach(yc => {
+      add(7, pg, mPanel, 0, yc, 31);
+      [-48, -24, 0, 24, 48].forEach(h => add(7, rib, mPanel, 0, yc + h, 55.8));
+    });
+    // 9 corner trim, one at each end
+    const ts = new THREE.Shape();
+    [[210,31],[213,31],[213,58],[200,58],[200,55],[210,55]].forEach((p, i) => i ? ts.lineTo(p[0], p[1]) : ts.moveTo(p[0], p[1]));
+    ts.closePath();
+    const tgm = new THREE.ExtrudeGeometry(ts, {depth:432, bevelEnabled:false}); tgm.translate(0, 0, -216); tgm.rotateX(Math.PI / 2);
+    add(8, tgm, mTrim, 0, 0, 0);
+    const tl = add(8, tgm, mTrim, 0, 0, 0); tl.scale.x = -1;
+    return a;
+  }
+
+  const asm = {deck:makeDeck(), wall:makeWall()};
+  let cur = asm.deck;
+  asm.wall.pivot.visible = false;
+
+  root.updateMatrixWorld(true);
+  Object.keys(asm).forEach(n => {
+    const a = asm[n];
+    a.boxes = a.L.map(g => new THREE.Box3().setFromObject(g));
+    a.ctr = a.boxes.map(b => b.getCenter(new THREE.Vector3()));
+    a.rad = a.boxes.map(b => b.getSize(new THREE.Vector3()).length() / 2);
+  });
+
+  function applySel(a, i){
+    a.allMats.forEach(m => {
+      const dim = i >= 0 && m.userData.k !== i;
+      m.transparent = dim; m.opacity = dim ? 0.06 : 1; m.depthWrite = !dim;
+      m.emissive.setHex(i >= 0 && m.userData.k === i ? 0x202020 : 0x000000);
+      m.needsUpdate = true;
+    });
+  }
+  function applyClip(){
+    Object.keys(asm).forEach(n => {
+      const a = asm[n], sel = a === cur ? state.sel : -1;
+      a.allMats.forEach(m => {
+        const k = m.userData.k;
+        const clip = state.cut && !(a.cutBeyond.indexOf(k) >= 0 && a.cutBeyond.indexOf(sel) >= 0);
+        m.clippingPlanes = clip ? [a.plane] : [];
+        m.needsUpdate = true;
+      });
+    });
+  }
+  function select3(i){ applySel(cur, i); applyClip(); }
+  function setColor(hex){ const c = new THREE.Color(hex); Object.keys(asm).forEach(n => asm[n].boardMats.forEach(m => m.color.copy(c))); }
+  function setMode(name){
+    cur = asm[name];
+    Object.keys(asm).forEach(n => { asm[n].pivot.visible = (n === name); applySel(asm[n], -1); });
+    cur.pivot.position.set(0, 0, 0);
+    applyClip();
+  }
+
+  /* view */
+  let rx = 0.42, tilt = 0.42, ry = -0.7, goalV = null, drag = false, lx = 0, ly = 0;
+  let Ecur = state.Et, last = performance.now(), W = 1, H = 1, lastPct = -1;
+  function resize(){
+    W = stage.clientWidth || 1; H = stage.clientHeight || 1;
+    renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  cv.addEventListener('pointerdown', e => { drag = true; goalV = null; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    ry += (e.clientX - lx) * 0.01;
+    tilt = Math.max(-1.3, Math.min(1.3, tilt + (e.clientY - ly) * 0.01));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const up = () => { drag = false; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('keydown', e => {
+    const k = {ArrowLeft:[-0.12,0], ArrowRight:[0.12,0], ArrowUp:[0,-0.08], ArrowDown:[0,0.08]}[e.key];
+    if (!k) return;
+    e.preventDefault(); goalV = null; ry += k[0]; tilt = Math.max(-1.3, Math.min(1.3, tilt + k[1]));
+  });
+
+  function fit(hw, hh){
+    const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    return Math.max(hh / t, hw / (t * cam.aspect)) * 1.1;
+  }
+  const v = new THREE.Vector3(), mn = new THREE.Vector3(), mx = new THREE.Vector3();
+  let camD = 1000;
+
+  function frame(now){
+    const a = cur, dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (state.auto){
+      state.phase += dt * 0.6;
+      const sv = 0.5 - 0.5 * Math.cos(state.phase);
+      state.Et = sv * 100; $('#exp').value = Math.round(state.Et);
+    }
+    Ecur += (state.Et - Ecur) * (1 - Math.exp(-dt * 7));
+    const E = Ecur, pct = Math.round(E);
+    if (pct !== lastPct){ $('#expVal').textContent = pct + '%'; lastPct = pct; }
+    const ax = a.axis;
+    a.L.forEach((g, k) => { g.position[ax] = a.OFF[k] * E; });
+
+    let cx, cy, cz, dT;
+    if (state.sel >= 0){
+      const k = state.sel, o = a.OFF[k] * E;
+      cx = a.ctr[k].x; cy = a.ctr[k].y + (ax === 'y' ? o : 0); cz = a.ctr[k].z + (ax === 'z' ? o : 0);
+      dT = Math.max(320, fit(a.rad[k] * 0.9, a.rad[k] * 0.6));
+    } else {
+      mn.set(1e9, 1e9, 1e9); mx.set(-1e9, -1e9, -1e9);
+      for (let k = 0; k < 9; k++){
+        const b = a.boxes[k], o = a.OFF[k] * E, oy = ax === 'y' ? o : 0, oz = ax === 'z' ? o : 0;
+        mn.x = Math.min(mn.x, b.min.x); mx.x = Math.max(mx.x, b.max.x);
+        mn.y = Math.min(mn.y, b.min.y + oy); mx.y = Math.max(mx.y, b.max.y + oy);
+        mn.z = Math.min(mn.z, b.min.z + oz); mx.z = Math.max(mx.z, b.max.z + oz);
+      }
+      cx = (mn.x + mx.x) / 2; cy = (mn.y + mx.y) / 2; cz = (mn.z + mx.z) / 2;
+      dT = fit(0.5 * Math.hypot(mx.x - mn.x, mx.z - mn.z) * 0.95, (mx.y - mn.y) / 2 + 60);
+    }
+    const kf = 1 - Math.exp(-dt * 6);
+    a.pivot.position.x += (-cx - a.pivot.position.x) * kf;
+    a.pivot.position.y += (-cy - a.pivot.position.y) * kf;
+    a.pivot.position.z += (-cz - a.pivot.position.z) * kf;
+    camD += (dT - camD) * kf; cam.position.set(0, 0, camD);
+
+    if (state.spin && !drag && !goalV) ry += dt * 0.28;
+    if (goalV){
+      const dy = Math.atan2(Math.sin(goalV.ry - ry), Math.cos(goalV.ry - ry));
+      ry += dy * kf; tilt += (goalV.tilt - tilt) * kf;
+      if (Math.abs(dy) < 0.003 && Math.abs(goalV.tilt - tilt) < 0.003) goalV = null;
+    }
+    rx += (tilt - rx) * (1 - Math.exp(-dt * 12));
+    root.rotation.set(rx, ry, 0);
+    root.updateMatrixWorld(true);
+    a.plane.copy(a.localPlane).applyMatrix4(a.pivot.matrixWorld);
+    renderer.render(scene, cam);
+
+    const show = E > 12, beyond = a.cutBeyond;
+    for (let k = 0; k < 9; k++){
+      const b = markers[k];
+      if (!show || (state.cut && beyond.indexOf(k) >= 0 && beyond.indexOf(state.sel) < 0)){ b.hidden = true; continue; }
+      v.set(a.ANCH[k][0], a.ANCH[k][1], a.ANCH[k][2]); a.L[k].localToWorld(v); v.project(cam);
+      b.hidden = false;
+      b.style.left = ((v.x * 0.5 + 0.5) * W) + 'px';
+      b.style.top = ((-v.y * 0.5 + 0.5) * H) + 'px';
+    }
+    requestAnimationFrame(frame);
+  }
+  applySel(asm.deck, -1); applySel(asm.wall, -1); applyClip();
+  requestAnimationFrame(frame);
+
+  return {
+    select:select3, applyClip, setColor, setMode,
+    view:kind => { const g = cur.views[kind]; goalV = {ry:g.ry, tilt:g.tilt}; }
+  };
+}
+
+paintMode();
+select(-1);
+paintToggles();
+try { scene3 = boot3D(); }
+catch (err) {
+  const f = document.createElement('div');
+  f.className = 'fallback';
+  f.textContent = 'The 3D view needs WebGL, which is not available here. The layer list and descriptions still work.';
+  stage.appendChild(f);
+  $('#bReset').hidden = true;
+}
+})();
+</script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, MessageCircle, ShieldCheck, Droplets, Sparkles } from 'lucide-react';
 import { AbstractWaveBackground } from './AbstractWaveBackground';
+import { ArchitecturalMotionCanvas } from './ArchitecturalMotionCanvas';
 import { getWhatsAppUrl } from '../data/businessConfig';
 
 interface HeroSectionProps {
   onExploreCatalogue: () => void;
   onOpenEnquiryModal: () => void;
   onSelectProductById: (productId: string) => void;
+  onExploreMotionStudio?: () => void;
 }
 
 interface HeroHighlight {
@@ -108,6 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreCatalogue,
   onOpenEnquiryModal,
   onSelectProductById,
+  onExploreMotionStudio,
 }) => {
   const [activeHighlightIndex, setActiveHighlightIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -202,6 +205,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="absolute inset-0 opacity-40 [background-image:radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
 
+        {/* Dynamic Architectural Motion Graphics Canvas: 60fps flowing curves & interactive caustics */}
+        <div className="absolute inset-0 w-full h-full opacity-60">
+          <ArchitecturalMotionCanvas density="rich" interactive={true} />
+        </div>
+
         {/* Flowing waves on the right */}
         <div className="absolute top-0 right-0 bottom-0 w-full lg:w-[60%]">
           <AbstractWaveBackground className="w-full h-full opacity-70 lg:opacity-100" />
@@ -239,6 +247,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Explore catalogue
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
+
+              {onExploreMotionStudio && (
+                <button
+                  type="button"
+                  onClick={onExploreMotionStudio}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold tracking-wide text-slate-800 bg-white/70 backdrop-blur-md border border-orange-300 rounded-full hover:bg-orange-50/90 transition-all shadow-xs active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                >
+                  <Sparkles className="w-4 h-4 text-orange-500" />
+                  <span>Interactive 3D Studio</span>
+                </button>
+              )}
 
               <button
                 type="button"
