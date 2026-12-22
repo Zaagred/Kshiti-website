@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import { FAQS } from '../data/products';
 
 export const FaqSection: React.FC = () => {
@@ -10,48 +10,58 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 bg-slate-50/70 border-t border-slate-100">
-      <div className="w-full max-w-5xl 2xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        
+    <section className="py-20 sm:py-24 bg-concrete-50">
+      <div className="container-x max-w-4xl">
         {/* Section Heading */}
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Frequently Asked Questions</span>
-          </div>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight font-display text-balance">
-            Got Questions About Our Materials?
+        <div className="mb-10">
+          <p className="eyebrow">07 / Technical FAQ</p>
+          <h2 className="mt-4 h-display text-4xl sm:text-5xl leading-[0.94] text-char-950">
+            Common Questions on{' '}
+            <span className="text-signal-700">WPC, PVC &amp; Installation.</span>
           </h2>
-          <p className="mt-2 text-slate-600 text-xs sm:text-sm">
-            Everything you need to know about WPC, PVC marble, moisture resilience, and showroom consultations.
+          <p className="mt-3 text-base text-char-600">
+            Answers on moisture resistance, carpenter tooling, finishes, and Kodagu showroom visits.
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="space-y-3">
+        {/* Keystone Bordered Accordion */}
+        <div className="border-2 border-char-900 divide-y-2 divide-char-900 bg-white">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const num = String(idx + 1).padStart(2, '0');
             return (
-              <div
-                key={idx}
-                className="bg-white rounded-xl border border-slate-200 overflow-hidden transition-colors"
-              >
+              <div key={idx} className="transition-colors">
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-bold text-slate-900 hover:text-orange-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-concrete-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-signal-500"
                   aria-expanded={isOpen}
                 >
-                  <span className="pr-4">{faq.question}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'transform rotate-180 text-orange-600' : ''
+                  <div className="flex items-baseline gap-4 pr-4">
+                    <span className="font-mono text-xs text-signal-700 shrink-0 tabular-nums">
+                      {num}
+                    </span>
+                    <span className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-char-950">
+                      {faq.question}
+                    </span>
+                  </div>
+                  <span
+                    className={`grid size-8 place-items-center border-2 shrink-0 transition-colors ${
+                      isOpen
+                        ? 'border-signal-500 bg-signal-500 text-white'
+                        : 'border-char-900 bg-white text-char-900'
                     }`}
-                  />
+                  >
+                    {isOpen ? (
+                      <Minus className="size-4" aria-hidden="true" />
+                    ) : (
+                      <Plus className="size-4" aria-hidden="true" />
+                    )}
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-50 animate-in fade-in duration-150">
+                  <div className="px-5 sm:px-6 pb-6 pt-1 pl-12 sm:pl-14 text-sm sm:text-base text-char-600 leading-relaxed border-t border-concrete-200 bg-concrete-50/60">
                     {faq.answer}
                   </div>
                 )}
@@ -59,7 +69,6 @@ export const FaqSection: React.FC = () => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

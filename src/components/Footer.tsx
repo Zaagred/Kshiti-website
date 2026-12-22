@@ -1,6 +1,7 @@
 import React from 'react';
-import { Phone, MessageCircle, Mail, MapPin } from 'lucide-react';
+import { Phone, MessageCircle, Mail, ArrowUp } from 'lucide-react';
 import { KshitiLogo } from './KshitiLogo';
+import brandLogo from '../assets/images/regenerated_image_1791552506729.png';
 import { BUSINESS_CONFIG, getWhatsAppUrl, getTelUrl } from '../data/businessConfig';
 import { PRODUCT_CATEGORIES } from '../data/products';
 
@@ -11,113 +12,156 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) => {
   return (
-    <footer className="bg-slate-950 text-slate-300 pt-16 pb-24 sm:pb-16 border-t border-slate-900">
-      <div className="w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
-          
-          {/* Brand & Identity Column */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center">
-              <KshitiLogo variant="horizontal" size="md" />
-            </div>
+    <footer className="bg-char-950 text-concrete-300 pb-20 sm:pb-0">
+      <div className="container-x grid gap-12 pt-16 pb-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        {/* Column 1: Brand & Direct Connect */}
+        <div>
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
+            className="inline-block bg-concrete-50 px-4 py-2.5 border-2 border-white/20 hover:border-signal-500 transition-colors"
+            aria-label={BUSINESS_CONFIG.brandName}
+          >
+            <KshitiLogo
+              variant="horizontal"
+              size="md"
+              imageSrc={brandLogo}
+              imageClassName="h-14 sm:h-16 w-auto mix-blend-multiply"
+            />
+          </a>
 
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Premium distributor and supplier of WPC boards, waterproof doors, PVC marble sheets, fluted louvers, and SPC flooring in Kudlur, Kushalnagar, Kodagu, Karnataka.
-            </p>
+          <p className="mt-5 max-w-sm text-sm text-concrete-300 leading-relaxed">
+            Supplier of WPC boards, waterproof doors, fluted louvers, UV PVC marble sheets, and rigid-core SPC flooring in Kudlur, Kushalnagar, Kodagu, Karnataka.
+          </p>
 
-            <div className="text-xs text-slate-400 pt-1">
-              <div className="font-medium text-slate-300">Legal Entity:</div>
-              <div className="text-slate-400 font-semibold">{BUSINESS_CONFIG.legalName}</div>
-            </div>
+          <p className="mt-5 spec text-concrete-400">
+            {BUSINESS_CONFIG.legalName} · Pin {BUSINESS_CONFIG.pincode}
+          </p>
 
-            {/* Direct Connect Pills */}
-            <div className="flex flex-wrap gap-2 pt-2">
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 text-xs font-semibold hover:bg-emerald-900 transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                WhatsApp
-              </a>
-              <a
-                href={getTelUrl()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-200 border border-slate-800 text-xs font-semibold hover:bg-slate-800 transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-orange-400" />
-                Call Showroom
-              </a>
-            </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-signal text-xs py-2 px-4"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href={getTelUrl()}
+              className="btn btn-ghost-light text-xs py-2 px-4"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              <span>Call</span>
+            </a>
           </div>
+        </div>
 
-          {/* Core Categories Directory */}
-          <div className="lg:col-span-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-orange-400 mb-4">
-              Material Categories
-            </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-              {PRODUCT_CATEGORIES.slice(0, 10).map((cat) => (
+        {/* Column 2: Material Categories */}
+        <div>
+          <h2 className="spec text-signal-400">Materials</h2>
+          <ul className="mt-5 space-y-2.5 text-sm">
+            {PRODUCT_CATEGORIES.slice(0, 6).map((cat) => (
+              <li key={cat.id}>
                 <button
-                  key={cat.id}
+                  type="button"
                   onClick={() => {
                     onSelectCategory(cat.id);
                     onNavigate('catalogue');
                   }}
-                  className="text-left text-slate-400 hover:text-white transition-colors truncate"
+                  className="text-left text-concrete-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   {cat.name}
                 </button>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          {/* Showroom & Hours */}
-          <div className="lg:col-span-3 space-y-3 text-xs">
-            <div className="text-xs font-bold uppercase tracking-wider text-orange-400 mb-3">
-              Showroom Location
-            </div>
+        {/* Column 3: Navigation */}
+        <div>
+          <h2 className="spec text-signal-400">Navigation</h2>
+          <ul className="mt-5 space-y-2.5 text-sm">
+            {[
+              { id: 'home', label: 'Home' },
+              { id: 'categories', label: '14 Categories' },
+              { id: 'catalogue', label: 'Full Catalogue' },
+              { id: 'applications', label: 'Realised Spaces' },
+              { id: 'about', label: 'About Showroom' },
+              { id: 'contact', label: 'Enquiry & Map' },
+            ].map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className="text-concrete-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <div className="flex items-start gap-2.5 text-slate-400">
-              <MapPin className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
-              <span>{BUSINESS_CONFIG.fullAddress}</span>
-            </div>
+        {/* Column 4: Showroom Office */}
+        <div>
+          <h2 className="spec text-signal-400">Showroom Office</h2>
+          <address className="mt-5 not-italic text-sm leading-relaxed text-concrete-200">
+            Opp. Unique Academy School
+            <br />
+            Kudlur, Kushalnagar
+            <br />
+            Kodagu, Karnataka {BUSINESS_CONFIG.pincode}
+          </address>
 
-            <div className="flex items-center gap-2.5 text-slate-400">
-              <Phone className="w-4 h-4 text-orange-500 shrink-0" />
-              <span>{BUSINESS_CONFIG.primaryPhone}</span>
-            </div>
+          <p className="mt-4">
+            <a
+              href={getTelUrl()}
+              className="font-display text-2xl font-semibold tracking-wide text-white hover:text-signal-400 tabular-nums"
+            >
+              {BUSINESS_CONFIG.primaryPhone}
+            </a>
+          </p>
 
+          <p className="mt-1">
             <a
               href={`mailto:${BUSINESS_CONFIG.email}`}
-              className="flex items-center gap-2.5 text-slate-400 hover:text-white transition-colors group"
-              aria-label={`Email Kshiti Enterprises at ${BUSINESS_CONFIG.email}`}
+              className="inline-flex items-center gap-2 text-sm text-concrete-200 hover:text-white hover:underline underline-offset-4 break-all"
             >
-              <Mail className="w-4 h-4 text-orange-500 shrink-0 group-hover:text-orange-400" />
-              <span className="underline decoration-slate-700 underline-offset-4 group-hover:decoration-orange-400 break-all">{BUSINESS_CONFIG.email}</span>
+              <Mail className="size-3.5 text-signal-400 shrink-0" aria-hidden="true" />
+              <span>{BUSINESS_CONFIG.email}</span>
             </a>
+          </p>
 
-            <div className="pt-2 border-t border-slate-900 text-slate-400 space-y-1">
-              <div className="font-medium text-slate-300">Business Hours:</div>
-              <div>{BUSINESS_CONFIG.workingHours.weekdays}</div>
-              <div>{BUSINESS_CONFIG.workingHours.sunday}</div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Bottom Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div>
-            &copy; {new Date().getFullYear()} {BUSINESS_CONFIG.brandName}. All rights reserved.
-          </div>
-          <div className="flex items-center gap-3 text-slate-400 text-[11px]">
-            <span>Product Catalogue &amp; Enquiry Portal</span>
-            <span aria-hidden="true">·</span>
-            <span>Opp. Unique Academy School, Kudlur, Kushalnagar, Kodagu, Karnataka - 571232</span>
+          <div className="mt-5 pt-4 border-t border-white/10 text-xs text-concrete-400 space-y-1">
+            <div>{BUSINESS_CONFIG.workingHours.weekdays}</div>
+            <div>{BUSINESS_CONFIG.workingHours.sunday}</div>
           </div>
         </div>
+      </div>
 
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-concrete-400">
+          <p>
+            &copy; {new Date().getFullYear()} {BUSINESS_CONFIG.brandName}. Kudlur, Kushalnagar, Kodagu.
+          </p>
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
+            className="spec inline-flex items-center gap-1.5 text-white hover:text-signal-400 transition-colors"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="size-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );

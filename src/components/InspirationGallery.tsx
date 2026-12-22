@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Maximize2, X, MessageCircle, Sparkles } from 'lucide-react';
+import { Maximize2, X, MessageCircle, ArrowRight } from 'lucide-react';
 import { INSPIRATION_GALLERY, InspirationItem } from '../data/products';
 import { getWhatsAppUrl } from '../data/businessConfig';
 
@@ -14,35 +14,30 @@ export const InspirationGallery: React.FC = () => {
     : INSPIRATION_GALLERY.filter((item) => item.spaceType === selectedSpaceType);
 
   return (
-    <section id="applications" className="py-20 bg-slate-50/80 border-t border-slate-100">
-      <div className="w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        
+    <section id="applications" className="grid-paper py-20 sm:py-24 border-b-2 border-char-900">
+      <div className="container-x">
         {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Realised Spaces &amp; Concepts</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display text-balance">
-              Interior Inspiration Gallery
+            <p className="eyebrow">03 / Realised Spaces</p>
+            <h2 className="mt-4 h-display text-4xl sm:text-5xl lg:text-6xl leading-[0.92] text-char-950">
+              Installed Across{' '}
+              <span className="text-signal-700">Coorg &amp; Karnataka.</span>
             </h2>
-            <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
-              Explore how our WPC fluted louvers, marble sheets, acoustic panels, and SPC floors come together in contemporary homes, hill resorts, and commercial spaces.
+            <p className="mt-4 text-base text-char-600 leading-relaxed">
+              See how fluted WPC louvers, UV marble sheets, acoustic slats, and SPC flooring perform in contemporary homes, hill resorts, and commercial interiors.
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 self-start md:self-end">
+          {/* Sharp Architectural Filter Chips */}
+          <div className="flex flex-wrap gap-1.5">
             {spaceCategories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setSelectedSpaceType(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-                  selectedSpaceType === cat
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'bg-white text-slate-600 hover:bg-slate-200 border border-slate-200'
-                }`}
+                data-active={selectedSpaceType === cat ? 'true' : 'false'}
+                className="chip text-xs py-2 px-3"
               >
                 {cat}
               </button>
@@ -50,133 +45,120 @@ export const InspirationGallery: React.FC = () => {
           </div>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+        {/* Asymmetric Keystone Gallery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredItems.map((item, idx) => {
-            const isFeatured = idx === 0 || idx === 1;
+            const isFeatured = idx === 0 && filteredItems.length > 2;
             return (
-              <div
+              <article
                 key={item.id}
                 onClick={() => setActiveLightboxItem(item)}
-                className={`group relative rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col ${
-                  isFeatured ? 'md:col-span-2 lg:col-span-2' : ''
+                className={`group crop bg-white border-2 border-char-900 overflow-hidden cursor-pointer flex flex-col justify-between transition-colors ${
+                  isFeatured ? 'md:col-span-2' : ''
                 }`}
               >
-                {/* Media Container */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                <div>
+                  <div className={`relative overflow-hidden bg-char-900 border-b-2 border-char-900 ${isFeatured ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-char-950/85 via-char-950/20 to-transparent" />
 
-                  {/* Top Space Type Tag */}
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-white/90 backdrop-blur-sm text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-md shadow">
-                      {item.spaceType}
-                    </span>
+                    <div className="absolute top-3 right-3 size-9 bg-char-950/85 border border-white/30 text-white grid place-items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="size-4" aria-hidden="true" />
+                    </div>
+
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                      <p className="spec text-signal-400">
+                        {item.spaceType} · {item.locationNote}
+                      </p>
+                      <h3 className="mt-1 h-display text-2xl sm:text-3xl leading-tight text-white">
+                        {item.title}
+                      </h3>
+                    </div>
                   </div>
 
-                  {/* Expand icon */}
-                  <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-4 h-4" />
-                  </div>
-
-                  {/* Overlay Content */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <div className="text-xs text-orange-300 font-semibold mb-1">
-                      {item.locationNote}
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold font-display leading-tight mb-2">
-                      {item.title}
-                    </h3>
-
-                    {/* Featured materials preview */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {item.featuredMaterials.map((mat, mi) => (
-                        <span
-                          key={mi}
-                          className="text-[11px] bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded text-white font-medium"
-                        >
-                          {mat}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="p-5">
+                    <p className="text-sm text-char-600 leading-relaxed line-clamp-2">
+                      {item.description}
+                    </p>
+                    <p className="mt-4 spec text-char-600">
+                      {item.featuredMaterials.join(' · ')}
+                    </p>
                   </div>
                 </div>
 
-                {/* Bottom Details Footer */}
-                <div className="p-4 bg-white flex items-center justify-between text-xs">
-                  <span className="text-slate-500 font-medium">Click to expand details</span>
-                  <span className="text-orange-600 font-semibold group-hover:translate-x-1 transition-transform">
-                    View Look &rarr;
+                <div className="px-5 pb-5 pt-3 border-t border-concrete-200 flex items-center justify-between">
+                  <span className="spec text-char-500">Material Breakdown</span>
+                  <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold uppercase tracking-[0.1em] text-char-950 group-hover:text-signal-700 transition-colors">
+                    <span>Inspect Look</span>
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
-
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Keystone Architectural Lightbox Modal */}
       {activeLightboxItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-char-950/85 backdrop-blur-sm"
           onClick={() => setActiveLightboxItem(null)}
           role="dialog"
           aria-modal="true"
+          aria-label={activeLightboxItem.title}
         >
           <div
-            className="relative bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col md:flex-row"
+            className="crop relative bg-concrete-50 border-2 border-char-900 max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col md:flex-row"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close button */}
             <button
+              type="button"
               onClick={() => setActiveLightboxItem(null)}
-              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors"
+              className="absolute top-3 right-3 z-10 grid size-10 place-items-center bg-char-950 text-white border border-white/25 hover:bg-signal-500 hover:text-white transition-colors"
               aria-label="Close lightbox"
             >
-              <X className="w-5 h-5" />
+              <X className="size-5" />
             </button>
 
-            {/* Left: Big Image */}
-            <div className="md:w-3/5 bg-slate-900 flex items-center justify-center">
+            <div className="md:w-3/5 bg-char-900 border-b-2 md:border-b-0 md:border-r-2 border-char-900 flex items-center justify-center">
               <img
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.title}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover max-h-[60vh] md:max-h-[85vh]"
+                className="w-full h-full object-cover max-h-[55vh] md:max-h-[85vh]"
               />
             </div>
 
-            {/* Right: Details & Enquiry */}
-            <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            <div className="md:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
-                  {activeLightboxItem.spaceType} Space
-                </span>
-                <h3 className="text-xl font-bold text-slate-900 font-display mt-1 mb-2">
+                <p className="spec text-signal-700">
+                  {activeLightboxItem.spaceType} · {activeLightboxItem.locationNote}
+                </p>
+                <h3 className="mt-2 h-display text-3xl text-char-950 leading-none">
                   {activeLightboxItem.title}
                 </h3>
-                <div className="text-xs text-slate-400 font-medium mb-4">
-                  {activeLightboxItem.locationNote}
-                </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                <p className="mt-4 text-sm text-char-600 leading-relaxed">
                   {activeLightboxItem.description}
                 </p>
 
-                <div className="mb-6">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                    Materials Used in this Design:
+                <div className="mt-6 pt-5 border-t border-concrete-200">
+                  <div className="spec text-char-500 mb-3">
+                    Specified Materials
                   </div>
-                  <ul className="space-y-1.5 text-xs text-slate-600">
+                  <ul className="space-y-2 text-sm text-char-800">
                     {activeLightboxItem.featuredMaterials.map((m, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                      <li key={i} className="flex items-center gap-2.5">
+                        <span className="size-2 bg-signal-500 shrink-0" aria-hidden="true" />
                         <span>{m}</span>
                       </li>
                     ))}
@@ -184,8 +166,7 @@ export const InspirationGallery: React.FC = () => {
                 </div>
               </div>
 
-              {/* Action Button */}
-              <div className="pt-4 border-t border-slate-100">
+              <div className="pt-6 mt-6 border-t border-concrete-200">
                 <a
                   href={getWhatsAppUrl(
                     `Inspiration Style: ${activeLightboxItem.title}`,
@@ -194,14 +175,13 @@ export const InspirationGallery: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 rounded-xl shadow-md transition-all"
+                  className="btn btn-signal w-full justify-center text-sm"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  Enquire About This Look
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  <span>Enquire About This Look</span>
                 </a>
               </div>
             </div>
-
           </div>
         </div>
       )}

@@ -5,129 +5,142 @@ import { BUSINESS_CONFIG } from '../data/businessConfig';
 export const AboutUs: React.FC = () => {
   const audiences = [
     {
+      num: '01',
       icon: Home,
       title: 'Homeowners & Renovators',
-      description: 'We help you select moisture-proof, termite-immune boards and aesthetic louvers for durable modular kitchens, wardrobes, and TV feature walls.',
+      description:
+        'Select moisture-proof, termite-immune boards and fluted louvers for modular kitchens, wardrobes, and living room walls.',
     },
     {
+      num: '02',
       icon: Compass,
-      title: 'Interior Designers & Architects',
-      description: 'Access complete sample kits, acoustic louver profiles, Italian PVC marble sheets, and modern trims to realize contemporary architectural concepts.',
+      title: 'Architects & Designers',
+      description:
+        'Access physical sample kits, acoustic wall slats, UV PVC marble sheets, and trim profiles for residential and resort specs.',
     },
     {
+      num: '03',
       icon: Hammer,
       title: 'Carpenters & Contractors',
-      description: 'Work with calibrated sheets and extruded door frames that handle standard woodworking tools, screws, adhesives, and CNC routing cleanly.',
+      description:
+        'Work with calibrated WPC boards and extruded chaukats that machine cleanly with standard saws, screws, and CNC routers.',
     },
     {
+      num: '04',
       icon: Building,
-      title: 'Builders & Commercial Developers',
-      description: 'Reliable material supply for multi-unit apartments, hill resort cottages, homestays, and commercial office interiors across Karnataka.',
+      title: 'Developers & Resorts',
+      description:
+        'Consistent bulk supply for estate cottages, homestays, apartments, and commercial interiors across Kodagu and Karnataka.',
     },
   ];
 
   return (
-    <section id="about" className="py-20 bg-slate-50/70 border-t border-slate-100">
-      <div className="w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        
-        {/* Main About Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+    <section id="about" className="py-20 sm:py-24 bg-concrete-50 border-b-2 border-char-900">
+      <div className="container-x">
+        {/* Main About Story + Architectural Standards Ledger */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
           <div className="lg:col-span-6">
-            <div className="text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
-              About Kshiti Enterprises
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display mb-6 text-balance">
-              Rooted in Kudlur, Kushalnagar · Dedicated to Enduring Interiors
+            <p className="eyebrow">05 / About Kshiti Enterprises</p>
+            <h2 className="mt-4 h-display text-4xl sm:text-5xl leading-[0.94] text-char-950">
+              Rooted in Kudlur, Kushalnagar.{' '}
+              <span className="text-signal-700">Built for Endurance.</span>
             </h2>
-            <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            <div className="mt-6 space-y-4 text-base text-char-700 leading-relaxed">
               <p>
-                <strong>Kshiti Enterprises</strong> is a premier interior materials supplier and trading house based in Kudlur, Kushalnagar, Kodagu (Coorg), Karnataka. We specialize in contemporary polymer-composite materials including Wood Plastic Composites (WPC), Polyvinyl Chloride (PVC), high-density charcoal panels, and rigid-core SPC flooring.
+                <strong>{BUSINESS_CONFIG.brandName}</strong> is an interior materials trading house in Kudlur, Kushalnagar, Kodagu (Coorg), Karnataka, specializing in Wood Plastic Composites (WPC), Polyvinyl Chloride (PVC), high-density charcoal panels, and rigid-core SPC flooring.
               </p>
               <p>
-                Living in the Western Ghats means enduring months of relentless monsoon rainfall, heavy mist, and elevated humidity. Traditional timber and conventional plywood frequently suffer from moisture absorption, surface peeling, and termite decay. We founded our catalogue on products specifically engineered to solve these regional challenges.
+                In the Western Ghats, relentless monsoon rain and elevated humidity quickly degrade conventional timber and commercial plywood. Our entire inventory is curated around moisture-proof, borer-immune polymer composites engineered for these regional conditions.
               </p>
               <p>
-                Our philosophy is simple: we provide honest product consultation, direct access to physical material samples, and swift enquiry-based assistance so you can build with confidence.
+                We combine honest specification disclosures, hands-on sample inspection at our showroom, and rapid WhatsApp quotation support so builders and homeowners can specify materials with certainty.
               </p>
             </div>
           </div>
 
-          {/* Visual Showcase Box */}
+          {/* Crop-Marked Trading Profile Ledger */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-2xl overflow-hidden bg-white border border-slate-200 p-6 sm:p-8 shadow-xl">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-orange-400/20 to-transparent pointer-events-none" />
-              
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
-                Trading Profile &amp; Core Standards
+            <div className="crop border-2 border-char-900 bg-white p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4 border-b-2 border-char-900 pb-4 mb-6">
+                <span className="spec text-signal-700 font-medium">
+                  Showroom &amp; Supply Standards
+                </span>
+                <span className="font-mono text-xs text-char-500">KUDLUR · 571232</span>
               </div>
 
-              <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="font-bold text-slate-900 text-sm">Direct Showroom Presence</div>
-                  <div className="text-xs text-slate-500 mt-1">
-                    Located centrally in Kudlur, Kushalnagar, Kodagu with dedicated material displays and full-size sample doors.
+              <div className="divide-y divide-concrete-200">
+                <div className="py-4 first:pt-0">
+                  <div className="font-display text-xl font-bold uppercase text-char-950">
+                    Direct Showroom Inspection
                   </div>
+                  <p className="text-sm text-char-600 mt-1 leading-relaxed">
+                    Located opposite Unique Academy School, Kudlur, Kushalnagar with full-size sample doors, wall louvers, and finish boards.
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="font-bold text-slate-900 text-sm">Honest Material Specifications</div>
-                  <div className="text-xs text-slate-500 mt-1">
-                    Every board, sheet, and louver is supplied with verified density, thickness, and composition disclosures.
+                <div className="py-4">
+                  <div className="font-display text-xl font-bold uppercase text-char-950">
+                    Verified Density &amp; Thickness
                   </div>
+                  <p className="text-sm text-char-600 mt-1 leading-relaxed">
+                    Every board, extruded chaukat, and sheet is supplied with transparent density, gauge, and composition specifications.
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="font-bold text-slate-900 text-sm">Karnataka Regional Logistics</div>
-                  <div className="text-xs text-slate-500 mt-1">
-                    Supplying projects across Kushalnagar, Kudlur, Madikeri, Somwarpet, Virajpet, Hassan, and neighbouring districts.
+                <div className="py-4 last:pb-0">
+                  <div className="font-display text-xl font-bold uppercase text-char-950">
+                    Karnataka Regional Dispatch
                   </div>
+                  <p className="text-sm text-char-600 mt-1 leading-relaxed">
+                    Supplying sites across Kushalnagar, Madikeri, Somwarpet, Virajpet, Shanivarasanthe, Sakleshpur, Hassan, and Mysuru.
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                <span>Legal Business Entity:</span>
-                <span className="font-semibold text-slate-900">{BUSINESS_CONFIG.legalName}</span>
+              <div className="mt-6 pt-4 border-t-2 border-dashed border-concrete-300 flex items-center justify-between font-mono text-xs text-char-600">
+                <span>REGISTERED ENTITY</span>
+                <span className="font-semibold text-char-950 uppercase">{BUSINESS_CONFIG.legalName}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Audiences We Serve */}
+        {/* Audiences We Serve — 4-Column Architectural Strip */}
         <div>
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <div className="text-xs font-bold uppercase tracking-wider text-orange-600 mb-1">
-              Who We Serve
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 font-display">
-              Tailored Solutions for Every Stage of Construction
+          <div className="mb-8">
+            <p className="spec text-signal-700">Who We Serve</p>
+            <h3 className="mt-2 h-display text-3xl sm:text-4xl text-char-950 leading-none">
+              Material Support Across Every Project Role
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {audiences.map((aud, idx) => {
+          <ul className="grid gap-0.5 border-2 border-char-900 bg-char-900 sm:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((aud) => {
               const Icon = aud.icon;
               return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-xl p-6 border border-slate-200/90 hover:border-orange-300 transition-colors shadow-sm flex flex-col justify-between"
+                <li
+                  key={aud.num}
+                  className="bg-white p-6 flex flex-col justify-between hover:bg-concrete-50 transition-colors"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
+                    <div className="flex items-start justify-between mb-5">
+                      <span className="grid size-11 place-items-center bg-char-900 text-signal-500">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-xs text-char-500">{aud.num}</span>
                     </div>
-                    <h4 className="text-base font-bold text-slate-900 mb-2 font-display">
+                    <h4 className="h-display text-2xl text-char-950 leading-none mb-2.5">
                       {aud.title}
                     </h4>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-sm text-char-600 leading-relaxed">
                       {aud.description}
                     </p>
                   </div>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
-
       </div>
     </section>
   );

@@ -15,7 +15,6 @@ import {
   Trees,
   Wrench,
   ArrowRight,
-  FolderOpen
 } from 'lucide-react';
 import { PRODUCT_CATEGORIES, ProductCategory } from '../data/products';
 
@@ -23,7 +22,6 @@ interface CategoryHighlightsProps {
   onSelectCategory: (categoryId: string) => void;
 }
 
-// Icon mapper for categories
 const CATEGORY_ICONS: Record<string, React.FC<{ className?: string }>> = {
   Layers,
   DoorClosed,
@@ -45,86 +43,92 @@ export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
   onSelectCategory,
 }) => {
   return (
-    <section id="categories" className="py-20 bg-slate-50/70 border-y border-slate-100">
-      <div className="w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        
+    <section id="categories" className="py-20 sm:py-24 bg-concrete-50">
+      <div className="container-x">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
-              <span>Comprehensive Product Portfolio</span>
-              <span aria-hidden="true">·</span>
-              <span>14 Specialised Ranges</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display text-balance">
-              Engineered Materials for Every Interior Surface
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-3xl">
+            <p className="eyebrow">01 / What we supply</p>
+            <h2 className="mt-4 h-display text-4xl sm:text-5xl lg:text-6xl leading-[0.92] text-char-950">
+              Fourteen systems.{' '}
+              <span className="text-signal-700">One showroom.</span>
             </h2>
-            <p className="mt-3 text-slate-600 text-base leading-relaxed">
-              From heavy-duty termite-proof WPC boards to luxury high-gloss PVC marble sheets and waterproof SPC floors, explore materials crafted for durability and aesthetics.
+            <p className="mt-4 text-base sm:text-lg text-char-600 max-w-2xl leading-relaxed">
+              From structural termite-proof WPC boards and solid door frames to fluted wall louvers, high-gloss PVC marble, and click-lock SPC flooring.
             </p>
           </div>
 
-          <div className="shrink-0 flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <FolderOpen className="w-4 h-4 text-orange-500" />
-            <span>Select any category to filter catalogue</span>
-          </div>
+          <a href="#catalogue" className="btn btn-ghost">
+            <span>Browse Full Schedule</span>
+            <ArrowRight className="size-5" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* 14 Categories Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 xl:gap-6">
-          {PRODUCT_CATEGORIES.map((cat: ProductCategory) => {
+        {/* Keystone Contiguous 2px Border Grid */}
+        <ul className="mt-12 grid gap-0.5 border-2 border-char-900 bg-char-900 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {PRODUCT_CATEGORIES.map((cat: ProductCategory, index: number) => {
             const IconComponent = CATEGORY_ICONS[cat.icon] || Layers;
+            const num = String(index + 1).padStart(2, '0');
             return (
-              <div
+              <li
                 key={cat.id}
-                className="group relative bg-white rounded-xl p-5 border border-slate-200/80 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative flex flex-col bg-concrete-50 p-6 transition-colors duration-200 hover:bg-white"
               >
-                {/* Motion Graphic Shimmer sweep on hover */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-orange-100/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div>
-                  {/* Top Bar with Icon & Material Family Tag */}
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center group-hover:bg-gradient-to-r group-hover:from-red-600 group-hover:to-orange-500 group-hover:text-white transition-all">
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-semibold text-slate-400 group-hover:text-orange-600 transition-colors">
-                      {cat.materialFamily}
-                    </span>
-                  </div>
-
-                  {/* Title & Tagline */}
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-orange-600 transition-colors mb-1.5">
-                    {cat.name}
-                  </h3>
-                  <div className="text-[12px] font-medium text-orange-600/90 mb-2">
-                    {cat.tagline}
-                  </div>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-3">
-                    {cat.shortDesc}
-                  </p>
-                </div>
-
-                {/* Bottom Action */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400 font-medium">
-                    {cat.productCount} item variants
+                <div className="flex items-start justify-between">
+                  <span className="grid size-12 place-items-center bg-char-900 text-signal-500 transition-colors duration-200 group-hover:bg-signal-500 group-hover:text-white">
+                    <IconComponent className="size-6" aria-hidden="true" />
                   </span>
-                  <button
-                    onClick={() => onSelectCategory(cat.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 hover:text-orange-700 transition-colors group-hover:translate-x-0.5"
-                  >
-                    Explore Category
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  <span className="font-mono text-sm text-char-600 tabular-nums">
+                    {num}
+                  </span>
                 </div>
-              </div>
+
+                <h3 className="mt-6 h-display text-2xl leading-none text-char-950 group-hover:text-signal-700 transition-colors">
+                  {cat.name}
+                </h3>
+
+                <p className="mt-3 flex-1 text-sm text-char-600 leading-relaxed line-clamp-3">
+                  {cat.shortDesc}
+                </p>
+
+                <p className="mt-5 spec text-char-600">
+                  {cat.materialFamily} · {cat.productCount} variants
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory(cat.id)}
+                  className="mt-4 inline-flex items-center gap-2 font-display text-sm font-semibold tracking-[0.1em] text-char-950 uppercase text-left after:absolute after:inset-0"
+                >
+                  <span>Explore Range</span>
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
             );
           })}
-        </div>
 
+          {/* Architectural Fill Cell when 14 items sit on 4-column desktop (2 remaining slots) */}
+          <li className="hidden xl:flex xl:col-span-2 flex-col justify-between bg-char-950 text-white p-8">
+            <div>
+              <p className="spec text-signal-400">Direct Showroom Access</p>
+              <h3 className="mt-3 h-display text-3xl sm:text-4xl leading-[0.95] text-white">
+                Compare Physical Cross-Sections in Kudlur
+              </h3>
+              <p className="mt-3 text-sm text-concrete-300 max-w-md leading-relaxed">
+                Inspect board densities, door frame wall thickness, and surface laminates in person before placing an order for your site.
+              </p>
+            </div>
+            <div className="mt-6">
+              <a href="#contact" className="btn btn-signal text-sm py-2.5 px-5">
+                <span>Book Showroom Visit</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, X, MessageCircle, Filter, ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
+import { Search, X, MessageCircle, ArrowUpRight, Check, ArrowRight } from 'lucide-react';
 import { PRODUCTS, PRODUCT_CATEGORIES, ProductItem } from '../data/products';
 import { getWhatsAppUrl } from '../data/businessConfig';
 
@@ -8,7 +8,6 @@ interface ProductCatalogueProps {
   onSelectCategory: (categoryId: string | null) => void;
   onOpenProductDetail: (product: ProductItem) => void;
   onOpenEnquiryModal: () => void;
-  onInspectAnatomy?: (materialId: string) => void;
 }
 
 export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
@@ -16,22 +15,18 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
   onSelectCategory,
   onOpenProductDetail,
   onOpenEnquiryModal,
-  onInspectAnatomy,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFamily, setSelectedFamily] = useState<string>('All');
 
   const materialFamilies = ['All', 'WPC', 'PVC', 'Flooring', 'Acoustic & Decorative', 'Architectural Hardware'];
 
-  // Filtered products calculation
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((p) => {
-      // 1. Category filter
       if (selectedCategoryId && p.categoryId !== selectedCategoryId) {
         return false;
       }
 
-      // 2. Material Family filter
       if (selectedFamily !== 'All') {
         const cat = PRODUCT_CATEGORIES.find((c) => c.id === p.categoryId);
         if (cat && cat.materialFamily !== selectedFamily) {
@@ -39,7 +34,6 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
         }
       }
 
-      // 3. Search query
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const inName = p.name.toLowerCase().includes(query);
@@ -59,122 +53,116 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
   }, [selectedCategoryId]);
 
   return (
-    <section id="catalogue" className="py-20 bg-white">
-      <div className="w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        
+    <section id="catalogue" className="py-20 sm:py-24 bg-white border-y-2 border-char-900">
+      <div className="container-x">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
-            <span>Dynamic Materials Catalogue</span>
-            <span aria-hidden="true">·</span>
-            <span>Direct Enquiries Only</span>
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow">02 / Material Schedule</p>
+            <h2 className="mt-4 h-display text-4xl sm:text-5xl lg:text-6xl leading-[0.92] text-char-950">
+              Architectural Specifications{' '}
+              <span className="text-signal-700">&amp; Finishes.</span>
+            </h2>
+            <p className="mt-4 text-base text-char-600 leading-relaxed max-w-2xl">
+              Inspect verified thickness tolerances, dimensions, and surface finishes. Direct WhatsApp pricing available on every line item.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display text-balance">
-            Browse Our Interior &amp; Architectural Materials
-          </h2>
-          <p className="mt-3 text-slate-600 text-base leading-relaxed">
-            Select items to view detailed dimensions, finishes, and technical specifications. Instant WhatsApp enquiry available on every material.
-          </p>
+
+          <div className="spec text-char-600">
+            {filteredProducts.length} of {PRODUCTS.length} profiles shown
+          </div>
         </div>
 
-        {/* Filter & Search Bar */}
-        <div className="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200 mb-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            
+        {/* Architectural Search & Filter Toolbar */}
+        <div className="border-2 border-char-900 bg-concrete-50 p-5 sm:p-6 mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             {/* Search Input */}
-            <div className="md:col-span-5 relative">
-              <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <div className="lg:col-span-5 relative">
+              <Search
+                className="size-4 text-char-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by material, finish, or room (e.g. fluted, oak, 18mm)..."
-                className="w-full pl-10 pr-10 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-slate-900 placeholder:text-slate-400 shadow-sm"
+                placeholder="Search material, finish, or thickness (e.g. fluted, oak, 18mm)..."
+                aria-label="Search materials catalogue"
+                className="w-full pl-10 pr-10 py-2.5 text-sm bg-white border-2 border-concrete-300 focus:border-char-900 focus:outline-none text-char-950 placeholder:text-char-500"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-char-500 hover:text-char-950"
                   aria-label="Clear search"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="size-4" />
                 </button>
               )}
             </div>
 
-            {/* Material Family Quick Segment */}
-            <div className="md:col-span-7 flex flex-wrap items-center gap-1.5 sm:justify-end">
-              <span className="text-xs font-semibold text-slate-400 mr-2 flex items-center gap-1">
-                <Filter className="w-3.5 h-3.5 text-orange-500" />
-                Family:
-              </span>
+            {/* Material Family Segmented Filter */}
+            <div className="lg:col-span-7 flex flex-wrap items-center gap-1.5 lg:justify-end">
               {materialFamilies.map((fam) => (
                 <button
                   key={fam}
+                  type="button"
                   onClick={() => setSelectedFamily(fam)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-                    selectedFamily === fam
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200'
-                  }`}
+                  data-active={selectedFamily === fam ? 'true' : 'false'}
+                  className="chip text-xs py-2 px-3"
                 >
                   {fam}
                 </button>
               ))}
             </div>
-
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="mt-4 pt-4 border-t border-slate-200/60">
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-              <button
-                onClick={() => onSelectCategory(null)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg shrink-0 transition-colors ${
-                  selectedCategoryId === null
-                    ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-sm'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
-                }`}
-              >
-                All Categories ({PRODUCTS.length})
-              </button>
+          {/* Category Filter Strip */}
+          <div className="mt-4 pt-4 border-t border-concrete-300 flex items-center gap-2 overflow-x-auto pb-1">
+            <button
+              type="button"
+              onClick={() => onSelectCategory(null)}
+              data-active={selectedCategoryId === null ? 'true' : 'false'}
+              className="chip text-xs py-1.5 px-3 shrink-0"
+            >
+              All ({PRODUCTS.length})
+            </button>
 
-              {PRODUCT_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => onSelectCategory(cat.id === selectedCategoryId ? null : cat.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg shrink-0 transition-colors whitespace-nowrap ${
-                    selectedCategoryId === cat.id
-                      ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-sm'
-                      : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
+            {PRODUCT_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onSelectCategory(cat.id === selectedCategoryId ? null : cat.id)}
+                data-active={selectedCategoryId === cat.id ? 'true' : 'false'}
+                className="chip text-xs py-1.5 px-3 shrink-0"
+              >
+                {cat.name}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Active Filter Notification */}
+        {/* Active Filter Status Line */}
         {(selectedCategoryId || selectedFamily !== 'All' || searchQuery) && (
-          <div className="flex items-center justify-between bg-orange-50/60 border border-orange-200/70 rounded-xl px-4 py-2.5 mb-8 text-xs text-slate-700">
-            <div>
-              Showing <span className="font-bold text-orange-700">{filteredProducts.length}</span> matching materials
+          <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-signal-500 bg-concrete-50 px-4 py-3 mb-8 text-xs">
+            <div className="font-mono text-char-800">
+              Showing <strong className="text-signal-700">{filteredProducts.length}</strong> matching profiles
               {activeCategoryObject && (
-                <span> in <span className="font-semibold text-slate-900">"{activeCategoryObject.name}"</span></span>
+                <span> · Category: <strong>{activeCategoryObject.name}</strong></span>
               )}
               {searchQuery && (
-                <span> matching <span className="font-semibold text-slate-900">"{searchQuery}"</span></span>
+                <span> · Query: <strong>"{searchQuery}"</strong></span>
               )}
             </div>
             <button
+              type="button"
               onClick={() => {
                 onSelectCategory(null);
                 setSelectedFamily('All');
                 setSearchQuery('');
               }}
-              className="text-orange-700 font-semibold hover:underline ml-4 whitespace-nowrap"
+              className="font-display text-xs font-bold uppercase tracking-[0.1em] text-signal-700 hover:underline"
             >
               Reset All Filters
             </button>
@@ -183,18 +171,20 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
 
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 xl:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProducts.map((product) => {
               const primaryImage = product.images[0];
               return (
-                <div
+                <article
                   key={product.id}
-                  className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-orange-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                  className="group crop bg-white border-2 border-concrete-300 hover:border-char-900 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    {/* Image Container with Zero-Broken-Image Fallback */}
-                    <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer"
-                         onClick={() => onOpenProductDetail(product)}>
+                    {/* Media Frame */}
+                    <div
+                      className="relative aspect-[4/3] bg-concrete-100 overflow-hidden cursor-pointer border-b-2 border-concrete-200"
+                      onClick={() => onOpenProductDetail(product)}
+                    >
                       <img
                         src={primaryImage}
                         alt={product.name}
@@ -203,138 +193,120 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
                         onError={(e) => {
                           const target = e.currentTarget;
                           target.style.display = 'none';
-                          if (target.parentElement) {
-                            target.parentElement.classList.add('bg-gradient-to-br', 'from-amber-100', 'to-orange-100', 'flex', 'items-center', 'justify-center');
-                          }
                         }}
                       />
-
-                      {/* Top Bar on Image */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                        <span className="bg-white/95 backdrop-blur-sm text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-sm border border-slate-200/50">
-                          {product.categoryName}
-                        </span>
-
-                        <span className="bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-medium px-2 py-0.5 rounded shadow-sm">
-                          {product.priceNote}
-                        </span>
-                      </div>
                     </div>
 
-                    {/* Content Area */}
-                    <div className="p-5">
+                    {/* Content */}
+                    <div className="p-6">
+                      {/* Clean Unboxed Metadata */}
+                      <div className="spec text-char-600 flex items-center gap-2">
+                        <span className="text-signal-700 font-medium">{product.categoryName}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{product.priceNote}</span>
+                      </div>
+
                       <h3
                         onClick={() => onOpenProductDetail(product)}
-                        className="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors cursor-pointer mb-2 line-clamp-2"
+                        className="mt-2 h-display text-2xl leading-tight text-char-950 group-hover:text-signal-700 transition-colors cursor-pointer line-clamp-2"
                       >
                         {product.name}
                       </h3>
 
-                      <p className="text-xs text-slate-500 leading-relaxed line-clamp-2 mb-4">
+                      <p className="mt-2.5 text-sm text-char-600 leading-relaxed line-clamp-2">
                         {product.description}
                       </p>
 
-                      {/* Key Dimension & Thickness Callout */}
-                      <div className="bg-slate-50 rounded-lg p-2.5 text-xs text-slate-600 space-y-1 mb-4 border border-slate-100">
-                        <div className="flex justify-between">
-                          <span className="text-slate-400">Dimensions:</span>
-                          <span className="font-medium text-slate-700 truncate max-w-[200px]">{product.dimensions}</span>
+                      {/* Tabular Dimensions Ledger */}
+                      <div className="mt-5 border-y border-concrete-200 py-3 space-y-1.5 font-mono text-xs tabular-nums">
+                        <div className="flex justify-between gap-3">
+                          <span className="text-char-500 uppercase">Size</span>
+                          <span className="font-medium text-char-900 truncate">{product.dimensions}</span>
                         </div>
-                        <div className="flex justify-between">
-                          <span className="text-slate-400">Thickness:</span>
-                          <span className="font-semibold text-orange-600">{product.thickness}</span>
+                        <div className="flex justify-between gap-3">
+                          <span className="text-char-500 uppercase">Thickness</span>
+                          <span className="font-medium text-signal-700">{product.thickness}</span>
                         </div>
                       </div>
 
-                      {/* Key Features Icons */}
-                      <div className="flex flex-wrap gap-2 mb-2">
+                      {/* Key Features */}
+                      <ul className="mt-4 space-y-1.5">
                         {product.features.slice(0, 3).map((feat, i) => (
-                          <div key={i} className="flex items-center gap-1 text-[11px] text-slate-600">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <li key={i} className="flex items-center gap-2 text-xs text-char-700">
+                            <Check className="size-3.5 text-signal-600 shrink-0" aria-hidden="true" />
                             <span>{feat}</span>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   </div>
 
-                  {/* Actions Area */}
-                  <div className="p-5 pt-0 border-t border-slate-100 mt-2">
-                    <div className="grid grid-cols-2 gap-2 pt-4">
-                      <button
-                        onClick={() => onOpenProductDetail(product)}
-                        className="w-full flex items-center justify-center gap-1 py-2.5 px-3 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-                      >
-                        Details
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
+                  {/* Card Actions */}
+                  <div className="px-6 pb-6 pt-2 grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onOpenProductDetail(product)}
+                      className="btn btn-ghost text-xs py-2.5 px-3"
+                    >
+                      <span>Spec Details</span>
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </button>
 
-                      <a
-                        href={getWhatsAppUrl(product.name, product.categoryName)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-white bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 rounded-lg shadow-sm transition-all"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        WhatsApp
-                      </a>
-                    </div>
+                    <a
+                      href={getWhatsAppUrl(product.name, product.categoryName)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-dark text-xs py-2.5 px-3"
+                    >
+                      <MessageCircle className="size-4 text-signal-400" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         ) : (
-          /* Empty Search State */
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-12 text-center max-w-lg mx-auto">
-            <Search className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-800 mb-1">
-              No products found
-            </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              We couldn't find any material matching your search criteria. Try a different keyword or reset filters.
+          <div className="border-2 border-char-900 bg-concrete-50 p-12 text-center max-w-lg mx-auto">
+            <Search className="size-8 text-char-500 mx-auto mb-3" aria-hidden="true" />
+            <h3 className="h-display text-2xl text-char-950">No matching profiles</h3>
+            <p className="mt-2 text-sm text-char-600 mb-6">
+              Try a broader keyword or reset your category filters to view all stocked materials.
             </p>
             <button
+              type="button"
               onClick={() => {
                 onSelectCategory(null);
                 setSelectedFamily('All');
                 setSearchQuery('');
               }}
-              className="px-4 py-2 text-xs font-semibold text-orange-600 bg-orange-50 border border-orange-200 rounded-lg hover:bg-orange-100 transition-colors"
+              className="btn btn-signal text-xs py-2.5 px-5"
             >
               Reset All Filters
             </button>
           </div>
         )}
 
-        {/* Bottom Catalogue Banner */}
-        <div className="mt-16 bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xl">
+        {/* Bottom Architectural Trade Banner */}
+        <div className="mt-14 grid-blueprint border-2 border-char-900 p-7 sm:p-10 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <h3 className="text-xl font-bold font-display">Need Custom Dimensions, Full Catalogs or Trade Rates?</h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
-              We cater to bulk interior projects, resort developers, carpenters, and homeowners in Kudlur, Kushalnagar, Kodagu, and across Karnataka.
+            <p className="spec text-signal-400">Bulk Supply &amp; Trade Rates</p>
+            <h3 className="mt-2 h-display text-3xl sm:text-4xl leading-none text-white">
+              Need Custom Dimensions or Project Quantities?
+            </h3>
+            <p className="mt-3 text-sm sm:text-base text-concrete-300 max-w-xl">
+              We prepare itemised bills of quantities for residential builds, Coorg hill resorts, architects, and contracting teams across Karnataka.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            {onInspectAnatomy && (
-              <button
-                type="button"
-                onClick={() => onInspectAnatomy('wpc-fluted')}
-                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-orange-300 bg-orange-950/60 hover:bg-orange-900/70 border border-orange-500/50 rounded-full transition-colors"
-              >
-                <Layers className="w-3.5 h-3.5 text-orange-400" />
-                <span>Exploded 3D Anatomy</span>
-              </button>
-            )}
-            <button
-              onClick={onOpenEnquiryModal}
-              className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-900 bg-white hover:bg-orange-50 rounded-full transition-colors"
-            >
-              Request Custom Quotation
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenEnquiryModal}
+            className="btn btn-signal btn-lg shrink-0"
+          >
+            <span>Request Custom Quote</span>
+            <ArrowRight className="size-5" aria-hidden="true" />
+          </button>
         </div>
-
       </div>
     </section>
   );

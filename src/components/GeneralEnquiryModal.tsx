@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, MessageCircle, Send, CheckCircle, Copy, Check, Mail } from 'lucide-react';
-import { BUSINESS_CONFIG, getWhatsAppUrl, getEmailUrl } from '../data/businessConfig';
+import { BUSINESS_CONFIG, getEmailUrl } from '../data/businessConfig';
 import { PRODUCT_CATEGORIES } from '../data/products';
 
 interface GeneralEnquiryModalProps {
@@ -16,7 +16,6 @@ export const GeneralEnquiryModal: React.FC<GeneralEnquiryModalProps> = ({
 }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
   const [category, setCategory] = useState(PRODUCT_CATEGORIES[0].name);
   const [notes, setNotes] = useState(
     initialProduct ? `Inquiring about specifications and pricing for ${initialProduct}.` : ''
@@ -85,78 +84,72 @@ export const GeneralEnquiryModal: React.FC<GeneralEnquiryModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-char-950/85 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="relative bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200"
+        className="crop relative bg-white border-2 border-char-900 max-w-lg w-full p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors"
+          className="absolute top-4 right-4 grid size-9 place-items-center border-2 border-char-900 bg-white text-char-900 hover:bg-char-900 hover:text-white transition-colors"
           aria-label="Close"
         >
-          <X className="w-5 h-5" />
+          <X className="size-4" />
         </button>
 
         {!submitted ? (
           <div>
-            <div className="mb-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
-                Direct Quote &amp; Consultation
-              </span>
-              <h3 className="text-2xl font-bold text-slate-900 font-display mt-1">
+            <div className="border-b-2 border-char-900 pb-4 mb-6 pr-10">
+              <p className="spec text-signal-700">Direct Quote &amp; Consultation</p>
+              <h3 className="mt-1 h-display text-3xl text-char-950 leading-none">
                 Enquire with {BUSINESS_CONFIG.brandName}
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Tell us your requirement. We respond with material availability, samples, and rate cards.
-              </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Your Name *
-                </label>
+                <label className="block spec text-char-700 mb-1.5">Your Name *</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Anand Kumar"
-                  className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 ${
-                    errors.name ? 'border-red-500 bg-red-50/20' : 'border-slate-200 text-slate-900'
+                  className={`w-full px-3.5 py-2.5 text-sm bg-concrete-50 border-2 focus:outline-none focus:bg-white ${
+                    errors.name ? 'border-red-600' : 'border-concrete-300 focus:border-char-900 text-char-950'
                   }`}
                 />
-                {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
+                {errors.name && <p className="text-xs text-red-700 mt-1">{errors.name}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block spec text-char-700 mb-1.5">
                   Phone Number (Call / WhatsApp) *
                 </label>
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 94816 97176"
-                  className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 ${
-                    errors.phone ? 'border-red-500 bg-red-50/20' : 'border-slate-200 text-slate-900'
+                  placeholder="+91 8217397698"
+                  className={`w-full px-3.5 py-2.5 text-sm bg-concrete-50 border-2 focus:outline-none focus:bg-white ${
+                    errors.phone ? 'border-red-600' : 'border-concrete-300 focus:border-char-900 text-char-950'
                   }`}
                 />
-                {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
+                {errors.phone && <p className="text-xs text-red-700 mt-1">{errors.phone}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block spec text-char-700 mb-1.5">
                   Product Category of Interest
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 text-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm bg-concrete-50 border-2 border-concrete-300 focus:border-char-900 focus:bg-white focus:outline-none text-char-950"
                 >
                   {PRODUCT_CATEGORIES.map((c) => (
                     <option key={c.id} value={c.name}>
@@ -167,7 +160,7 @@ export const GeneralEnquiryModal: React.FC<GeneralEnquiryModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block spec text-char-700 mb-1.5">
                   Requirements &amp; Approximate Area
                 </label>
                 <textarea
@@ -175,68 +168,67 @@ export const GeneralEnquiryModal: React.FC<GeneralEnquiryModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Need 400 sq.ft fluted louvers for living room TV unit and 1000 sq.ft SPC flooring in Kushalnagar..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 text-slate-900"
+                  className="w-full px-3.5 py-2.5 text-sm bg-concrete-50 border-2 border-concrete-300 focus:border-char-900 focus:bg-white focus:outline-none text-char-950"
                 />
               </div>
 
               <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-sm font-semibold tracking-wide uppercase text-white bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 rounded-xl shadow transition-all active:scale-[0.99]"
-                >
-                  <Send className="w-4 h-4" />
-                  Format &amp; Submit Enquiry
+                <button type="submit" className="btn btn-signal w-full justify-center">
+                  <Send className="size-4" aria-hidden="true" />
+                  <span>Format &amp; Submit Enquiry</span>
                 </button>
               </div>
             </form>
           </div>
         ) : (
-          <div className="text-center py-4">
-            <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="w-6 h-6" />
+          <div className="py-2">
+            <div className="grid size-12 place-items-center bg-signal-500 text-white mb-4">
+              <CheckCircle className="size-6" aria-hidden="true" />
             </div>
 
-            <h3 className="text-xl font-bold text-slate-900 font-display mb-1">
-              Enquiry Ready!
+            <h3 className="h-display text-3xl text-char-950 leading-none mb-2">
+              Enquiry Ready
             </h3>
-            <p className="text-xs text-slate-600 mb-6">
-              Connect with our Kudlur, Kushalnagar showroom team via WhatsApp to send your specifications directly.
+            <p className="text-sm text-char-600 mb-6">
+              Connect with our Kudlur showroom team via WhatsApp or email to send your requirements directly.
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <a
                 href={getWhatsAppMessageUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 rounded-xl shadow transition-colors"
+                className="btn btn-signal w-full justify-center"
               >
-                <MessageCircle className="w-4 h-4" />
-                Send via WhatsApp Now
+                <MessageCircle className="size-4" aria-hidden="true" />
+                <span>Send via WhatsApp Now</span>
               </a>
 
               <a
                 href={getEmailMessageUrl()}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold uppercase tracking-wider text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl transition-colors"
+                className="btn btn-dark w-full justify-center text-sm"
               >
-                <Mail className="w-4 h-4 text-orange-600" />
+                <Mail className="size-4 text-signal-400" aria-hidden="true" />
                 <span>Email to {BUSINESS_CONFIG.email}</span>
               </a>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2 pt-1">
                 <button
+                  type="button"
                   onClick={handleCopy}
-                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                  className="btn btn-ghost text-xs py-2.5 px-3"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? 'Copied' : 'Copy Text'}
+                  {copied ? <Check className="size-3.5 text-signal-600" /> : <Copy className="size-3.5" />}
+                  <span>{copied ? 'Copied' : 'Copy Text'}</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => {
                     setSubmitted(false);
                     onClose();
                   }}
-                  className="py-2.5 px-3 text-xs font-medium text-slate-600 hover:text-slate-900 border border-slate-200 rounded-lg transition-colors"
+                  className="btn btn-ghost text-xs py-2.5 px-3"
                 >
                   Done
                 </button>

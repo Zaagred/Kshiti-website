@@ -5,13 +5,9 @@ interface AbstractWaveBackgroundProps {
 }
 
 /**
- * Translucent flowing waves.
- * Every layer is low-opacity, so whatever sits behind (orbs, page colour)
- * blends through instead of being covered by a solid orange block.
- * The left edge fades out via a mask so the waves dissolve into the page.
+ * Translucent flowing botanical & sage waves tailored for the Furni forest green hero.
  */
 export const AbstractWaveBackground: React.FC<AbstractWaveBackgroundProps> = ({ className = '' }) => {
-  // useId can contain ":" which is unsafe inside url(#...) references.
   const uid = useId().replace(/:/g, '');
   const g1 = `${uid}-g1`;
   const g2 = `${uid}-g2`;
@@ -43,30 +39,28 @@ export const AbstractWaveBackground: React.FC<AbstractWaveBackgroundProps> = ({ 
       >
         <defs>
           <linearGradient id={g1} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.05" />
-            <stop offset="55%" stopColor="#fb923c" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#ef4444" stopOpacity="0.38" />
+            <stop offset="0%" stopColor="#eff2f1" stopOpacity="0.03" />
+            <stop offset="55%" stopColor="#568271" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#2c483d" stopOpacity="0.35" />
           </linearGradient>
 
           <linearGradient id={g2} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.04" />
-            <stop offset="60%" stopColor="#f97316" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#e11d48" stopOpacity="0.30" />
+            <stop offset="0%" stopColor="#f9bf29" stopOpacity="0.04" />
+            <stop offset="60%" stopColor="#4a7364" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#284238" stopOpacity="0.32" />
           </linearGradient>
 
           <linearGradient id={g3} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fda4af" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#fb7185" stopOpacity="0.25" />
+            <stop offset="0%" stopColor="#f9bf29" stopOpacity="0.05" />
+            <stop offset="100%" stopColor="#6a9987" stopOpacity="0.20" />
           </linearGradient>
 
-          {/* Bright rim highlight on wave edges */}
           <linearGradient id={line} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#fed7aa" stopOpacity="0.4" />
+            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#f9bf29" stopOpacity="0.35" />
           </linearGradient>
 
-          {/* Fades the whole artwork out toward the left */}
           <linearGradient id={fade} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#fff" stopOpacity="0" />
             <stop offset="35%" stopColor="#fff" stopOpacity="0.85" />
@@ -78,7 +72,6 @@ export const AbstractWaveBackground: React.FC<AbstractWaveBackgroundProps> = ({ 
         </defs>
 
         <g mask={`url(#${mask})`}>
-          {/* Back wave: widest, softest */}
           <g className="wave-a">
             <path
               d="M330 0 C 250 140, 440 260, 360 420 C 280 580, 120 640, 200 780 C 250 870, 330 900, 330 900 L 800 900 L 800 0 Z"
@@ -92,7 +85,6 @@ export const AbstractWaveBackground: React.FC<AbstractWaveBackgroundProps> = ({ 
             />
           </g>
 
-          {/* Middle wave */}
           <g className="wave-b">
             <path
               d="M470 0 C 400 160, 580 280, 520 440 C 460 600, 330 660, 400 820 C 430 880, 470 900, 470 900 L 800 900 L 800 0 Z"
@@ -103,11 +95,10 @@ export const AbstractWaveBackground: React.FC<AbstractWaveBackgroundProps> = ({ 
               fill="none"
               stroke={`url(#${line})`}
               strokeWidth="1.25"
-              opacity="0.8"
+              opacity="0.7"
             />
           </g>
 
-          {/* Front wave: narrowest, a touch stronger */}
           <g className="wave-c">
             <path
               d="M610 0 C 560 180, 700 300, 650 470 C 600 640, 540 700, 590 840 C 605 880, 620 900, 620 900 L 800 900 L 800 0 Z"
@@ -118,14 +109,13 @@ export const AbstractWaveBackground: React.FC<AbstractWaveBackgroundProps> = ({ 
               fill="none"
               stroke={`url(#${line})`}
               strokeWidth="1"
-              opacity="0.7"
+              opacity="0.6"
             />
           </g>
 
-          {/* Floating glass rings */}
-          <g fill="none" stroke="#ffffff" strokeOpacity="0.5">
+          <g fill="none" stroke="#f9bf29" strokeOpacity="0.22">
             <circle className="wave-b" cx="620" cy="190" r="70" strokeWidth="1.5" />
-            <circle className="wave-a" cx="690" cy="700" r="110" strokeWidth="1" strokeOpacity="0.35" />
+            <circle className="wave-a" cx="690" cy="700" r="110" strokeWidth="1" strokeOpacity="0.16" />
           </g>
         </g>
       </svg>

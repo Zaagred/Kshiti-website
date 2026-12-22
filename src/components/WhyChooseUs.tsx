@@ -1,98 +1,111 @@
 import React from 'react';
-import { ShieldCheck, CloudRain, Sparkles, Building2, Users } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 
 export const WhyChooseUs: React.FC = () => {
   const pillars = [
     {
-      icon: CloudRain,
-      title: 'Climate Resilience for Coorg Weather',
-      description: 'The heavy rainfall and moisture of Kodagu demand materials that never absorb water. Our 100% waterproof WPC and PVC panels eliminate swelling, rotting, and fungus that ruin traditional plywood.',
+      num: '01',
+      tag: 'Monsoon Grade',
+      title: 'Coorg Climate Resilience',
+      description:
+        'Kodagu rainfall and prolonged mist demand zero-absorption surfaces. Our WPC and PVC panels eliminate swelling, peeling, and fungal decay.',
+      bullets: ['100% waterproof core', 'Zero delamination', 'Humidity stabilized'],
     },
     {
-      icon: ShieldCheck,
-      title: 'Lifetime Termite & Borer Immunity',
-      description: 'Termite infestation is a persistent challenge in timber-heavy regions. Wood-plastic composite and PVC are completely non-biodegradable for insects, ensuring lifetime peace of mind.',
+      num: '02',
+      tag: 'Lifetime Shield',
+      title: 'Termite & Borer Immunity',
+      description:
+        'Wood-plastic composite and virgin PVC formulations are non-biodegradable for insects, protecting kitchens, wardrobes, and door chaukats.',
+      bullets: ['Zero timber rot', 'Anti-borer matrix', '20+ year structural life'],
     },
     {
-      icon: Sparkles,
-      title: '14 Categories Under One Roof',
-      description: 'From structural WPC sheets and door frames to fluted louvers, PVC marble, and SPC flooring, find synchronized surfaces that work together without sourcing from multiple vendors.',
+      num: '03',
+      tag: '14 Disciplines',
+      title: 'Synchronised Finishes',
+      description:
+        'Source structural boards, solid door frames, fluted wall louvers, UV marble sheets, and click-lock SPC floors from one coordinated showroom.',
+      bullets: ['Matched colour tones', 'Calibrated thicknesses', 'Edge trims in stock'],
     },
     {
-      icon: Users,
-      title: 'Dedicated Selection Assistance',
-      description: 'Visit our Kudlur, Kushalnagar showroom to feel textures, inspect physical profile cross-sections, and discuss thickness specifications directly with knowledgeable staff.',
-    },
-    {
-      icon: Building2,
-      title: 'Residential, Resort & Commercial Support',
-      description: 'Whether you are finishing a private estate, renovating a coffee plantation homestay, or undertaking a large commercial building, we provide prompt estimates and logistics.',
+      num: '04',
+      tag: 'Site Support',
+      title: 'Showroom & BOQ Assistance',
+      description:
+        'Inspect physical cross-sections in Kudlur, Kushalnagar and receive itemised square-footage estimates for estates, resorts, and commercial sites.',
+      bullets: ['Physical swatch kits', 'Itemised BOQ quotes', 'Kodagu & Hassan dispatch'],
     },
   ];
 
   return (
-    <section className="py-20 bg-white">
-      <div className="w-full max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16">
-        
+    <section className="grid-blueprint py-20 sm:py-24 text-white" aria-labelledby="why-kshiti-title">
+      <div className="container-x">
         {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="text-xs font-bold uppercase tracking-wider text-orange-600 mb-2">
-            Why Partner With Kshiti
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display text-balance">
-            Engineered for Longevity in Karnataka Homes
+        <div className="max-w-3xl">
+          <p className="eyebrow eyebrow-light">04 / Built for Karnataka</p>
+          <h2 id="why-kshiti-title" className="mt-4 h-display text-4xl sm:text-5xl lg:text-6xl leading-[0.92] text-white">
+            Engineered against damp,{' '}
+            <span className="text-signal-500">termites &amp; warp.</span>
           </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            We focus on proven interior composite materials that withstand local humidity while elevating your interior design aesthetic.
+          <p className="mt-5 max-w-2xl text-base sm:text-lg text-concrete-300 leading-relaxed">
+            Conventional plywood and untreated timber break down under Western Ghats monsoons. Every composite profile in our showroom is specified for long-term dimensional stability.
           </p>
         </div>
 
-        {/* Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-6 xl:gap-8">
-          {pillars.map((p, idx) => {
-            const Icon = p.icon;
-            return (
-              <div
-                key={idx}
-                className="bg-slate-50/70 rounded-2xl p-6 border border-slate-200/80 hover:border-orange-300 hover:shadow-lg transition-all duration-200"
-              >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/10 to-orange-500/20 text-orange-600 flex items-center justify-center mb-5">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2 font-display">
-                  {p.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {p.description}
-                </p>
+        {/* Keystone Horizontal Numbered Architectural Steps */}
+        <ol className="relative mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          <li
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[1.75rem] right-0 left-0 hidden h-px bg-white/25 lg:block"
+          />
+
+          {pillars.map((p, idx) => (
+            <li key={p.num} className="relative flex flex-col lg:pr-8">
+              <div className="flex items-center gap-4">
+                <span
+                  className={`relative z-10 grid size-14 place-items-center border-2 font-mono text-lg font-medium tabular-nums ${
+                    idx === 0
+                      ? 'border-signal-500 bg-signal-500 text-white'
+                      : 'border-white/70 bg-char-950 text-white'
+                  }`}
+                >
+                  {p.num}
+                </span>
+                <span className="relative z-10 bg-char-950 px-2 spec text-signal-400">
+                  {p.tag}
+                </span>
               </div>
-            );
-          })}
 
-          {/* Quick Highlight Box */}
-          <div className="bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl p-6 text-white flex flex-col justify-between shadow-lg">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-orange-200">
-                Direct Consultations
-              </span>
-              <h3 className="text-xl font-bold font-display mt-2 mb-2">
-                Have Architectural Drawings or Site Measurements?
+              <h3 className="mt-6 h-display text-3xl leading-none text-white">
+                {p.title}
               </h3>
-              <p className="text-xs text-orange-100 leading-relaxed">
-                Share your square-footage breakdown with us on WhatsApp or in-person at Kudlur, Kushalnagar for an itemised bill of quantities.
-              </p>
-            </div>
-            <div className="pt-4">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-slate-900 rounded-full text-xs font-bold hover:bg-orange-50 transition-colors"
-              >
-                Get in Touch &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
 
+              <p className="mt-3 flex-1 text-sm text-concrete-300 leading-relaxed">
+                {p.description}
+              </p>
+
+              <ul className="mt-5 space-y-2 border-t border-white/15 pt-4">
+                {p.bullets.map((b) => (
+                  <li key={b} className="flex items-center gap-2.5 text-sm text-concrete-200">
+                    <Check className="size-4 text-signal-500 shrink-0" aria-hidden="true" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+
+        {/* Bottom Architectural Strip */}
+        <div className="mt-14 pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-6">
+          <p className="spec text-concrete-300">
+            Have architectural drawings or site measurements? Share your sq.ft breakdown for an itemised quote.
+          </p>
+          <a href="#contact" className="btn btn-signal">
+            <span>Request BOQ Estimate</span>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
