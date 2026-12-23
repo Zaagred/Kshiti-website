@@ -106,8 +106,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {/* Right: Specifications & Actions */}
             <div className="md:col-span-7 space-y-6">
               <div>
-                <p className="spec text-char-500">{product.priceNote}</p>
-                <h2 id="product-modal-title" className="mt-1 h-display text-3xl sm:text-4xl text-char-950 leading-none">
+                <h2 id="product-modal-title" className="h-display text-3xl sm:text-4xl text-char-950 leading-none">
                   {product.name}
                 </h2>
                 <p className="mt-3 text-sm text-char-600 leading-relaxed">

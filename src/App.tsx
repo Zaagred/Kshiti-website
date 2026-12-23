@@ -30,7 +30,7 @@ export default function App() {
   // Intersection observer to track current active section on scroll
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'categories', 'catalogue', 'applications', 'about', 'contact'];
+      const sections = ['home', 'catalogue', 'categories', 'applications', 'about', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -125,9 +125,6 @@ export default function App() {
           />
         </div>
 
-        {/* 14 Product Categories Highlighting */}
-        <CategoryHighlights onSelectCategory={handleSelectCategoryFromAnywhere} />
-
         {/* Interactive Materials Catalogue with Search & Category Filtering */}
         <ProductCatalogue
           selectedCategoryId={selectedCategoryId}
@@ -135,6 +132,9 @@ export default function App() {
           onOpenProductDetail={(prod) => setActiveDetailProduct(prod)}
           onOpenEnquiryModal={() => handleOpenGeneralEnquiry()}
         />
+
+        {/* 14 Product Categories Highlighting */}
+        <CategoryHighlights onSelectCategory={handleSelectCategoryFromAnywhere} />
 
         {/* Realised Interior Spaces / Applications Gallery with Lightbox */}
         <InspirationGallery />

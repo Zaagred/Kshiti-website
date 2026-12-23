@@ -171,15 +171,15 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
 
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
             {filteredProducts.map((product) => {
               const primaryImage = product.images[0];
               return (
                 <article
                   key={product.id}
-                  className="group crop bg-white border-2 border-concrete-300 hover:border-char-900 transition-colors flex flex-col justify-between"
+                  className="group crop bg-white border-2 border-concrete-300 hover:border-char-900 transition-colors flex flex-col justify-between min-w-0"
                 >
-                  <div>
+                  <div className="min-w-0">
                     {/* Media Frame */}
                     <div
                       className="relative aspect-[4/3] bg-concrete-100 overflow-hidden cursor-pointer border-b-2 border-concrete-200"
@@ -198,39 +198,37 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
                     </div>
 
                     {/* Content */}
-                    <div className="p-6">
+                    <div className="p-2.5 sm:p-6">
                       {/* Clean Unboxed Metadata */}
-                      <div className="spec text-char-600 flex items-center gap-2">
-                        <span className="text-signal-700 font-medium">{product.categoryName}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{product.priceNote}</span>
+                      <div className="spec text-char-600 max-sm:text-[10px]! max-sm:tracking-[0.06em]! sm:text-xs flex items-center min-w-0">
+                        <span className="text-signal-700 font-medium truncate">{product.categoryName}</span>
                       </div>
 
                       <h3
                         onClick={() => onOpenProductDetail(product)}
-                        className="mt-2 h-display text-2xl leading-tight text-char-950 group-hover:text-signal-700 transition-colors cursor-pointer line-clamp-2"
+                        className="mt-1 sm:mt-2 h-display text-[15px] sm:text-2xl leading-tight text-char-950 group-hover:text-signal-700 transition-colors cursor-pointer line-clamp-2"
                       >
                         {product.name}
                       </h3>
 
-                      <p className="mt-2.5 text-sm text-char-600 leading-relaxed line-clamp-2">
+                      <p className="hidden sm:block mt-2.5 text-sm text-char-600 leading-relaxed line-clamp-2">
                         {product.description}
                       </p>
 
                       {/* Tabular Dimensions Ledger */}
-                      <div className="mt-5 border-y border-concrete-200 py-3 space-y-1.5 font-mono text-xs tabular-nums">
-                        <div className="flex justify-between gap-3">
+                      <div className="mt-2.5 sm:mt-5 border-y border-concrete-200 py-2 sm:py-3 space-y-1 sm:space-y-1.5 font-mono text-[10px] sm:text-xs tabular-nums">
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3 min-w-0">
                           <span className="text-char-500 uppercase">Size</span>
                           <span className="font-medium text-char-900 truncate">{product.dimensions}</span>
                         </div>
-                        <div className="flex justify-between gap-3">
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:gap-3 min-w-0">
                           <span className="text-char-500 uppercase">Thickness</span>
-                          <span className="font-medium text-signal-700">{product.thickness}</span>
+                          <span className="font-medium text-signal-700 truncate">{product.thickness}</span>
                         </div>
                       </div>
 
                       {/* Key Features */}
-                      <ul className="mt-4 space-y-1.5">
+                      <ul className="hidden sm:block mt-4 space-y-1.5">
                         {product.features.slice(0, 3).map((feat, i) => (
                           <li key={i} className="flex items-center gap-2 text-xs text-char-700">
                             <Check className="size-3.5 text-signal-600 shrink-0" aria-hidden="true" />
@@ -242,23 +240,23 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
                   </div>
 
                   {/* Card Actions */}
-                  <div className="px-6 pb-6 pt-2 grid grid-cols-2 gap-2.5">
+                  <div className="px-2.5 pb-2.5 pt-1 sm:px-6 sm:pb-6 sm:pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2.5">
                     <button
                       type="button"
                       onClick={() => onOpenProductDetail(product)}
-                      className="btn btn-ghost text-xs py-2.5 px-3"
+                      className="btn btn-ghost text-xs py-2.5 px-3 max-sm:text-[11px]! max-sm:py-1.5! max-sm:px-2! max-sm:gap-1! max-sm:border!"
                     >
                       <span>Spec Details</span>
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
+                      <ArrowUpRight className="size-3.5 sm:size-4 shrink-0" aria-hidden="true" />
                     </button>
 
                     <a
                       href={getWhatsAppUrl(product.name, product.categoryName)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-dark text-xs py-2.5 px-3"
+                      className="btn btn-dark text-xs py-2.5 px-3 max-sm:text-[11px]! max-sm:py-1.5! max-sm:px-2! max-sm:gap-1! max-sm:border!"
                     >
-                      <MessageCircle className="size-4 text-signal-400" aria-hidden="true" />
+                      <MessageCircle className="size-3.5 sm:size-4 text-signal-400 shrink-0" aria-hidden="true" />
                       <span>WhatsApp</span>
                     </a>
                   </div>
