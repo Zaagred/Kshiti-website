@@ -2,42 +2,85 @@ import React from 'react';
 import {
   Layers,
   DoorClosed,
-  Maximize,
-  Grid,
-  LayoutTemplate,
-  Sparkles,
   Columns3,
-  Diamond,
+  Grid,
+  Maximize,
+  Home,
   Component,
-  PanelTop,
-  Palette,
-  Zap,
-  Trees,
-  Wrench,
   ArrowRight,
 } from 'lucide-react';
-import { PRODUCT_CATEGORIES, ProductCategory } from '../data/products';
+import { PRODUCTS, ProductItem } from '../data/products';
 
 interface CategoryHighlightsProps {
   onSelectCategory: (categoryId: string) => void;
 }
 
-const CATEGORY_ICONS: Record<string, React.FC<{ className?: string }>> = {
-  Layers,
-  DoorClosed,
-  Maximize,
-  Grid,
-  LayoutTemplate,
-  Sparkles,
-  Columns3,
-  Diamond,
-  Component,
-  PanelTop,
-  Palette,
-  Zap,
-  Trees,
-  Wrench,
-};
+interface SupplyCategory {
+  id: string;
+  name: string;
+  shortDesc: string;
+  icon: React.FC<{ className?: string }>;
+  match: (p: ProductItem) => boolean;
+}
+
+const SUPPLY_CATEGORIES: SupplyCategory[] = [
+  {
+    id: 'doors-and-windows',
+    name: 'Doors and Windows',
+    shortDesc:
+      'Multi-chamber WPC door frames (vascal), villa main door frames, and French window shutter profiles built to resist moisture and termites.',
+    icon: DoorClosed,
+    match: (p) => p.categoryName === 'Doors and Windows',
+  },
+  {
+    id: 'beams-and-columns',
+    name: 'Beams and Columns',
+    shortDesc:
+      'Heavy-duty 120×120 mm pillar posts and 100×50 mm beam sections for pergolas, gates, fences, partitions, railings, and architectural pillars.',
+    icon: Columns3,
+    match: (p) => p.categoryName === 'Beams and Columns',
+  },
+  {
+    id: 'cladding',
+    name: 'Cladding',
+    shortDesc:
+      'Fluted 220×25 mm panels, slim 25×12 mm and wide 150×12 mm woodgrain planks, and dual-use roofing & cladding tiles for walls and ceilings.',
+    icon: Grid,
+    match: (p) => ['Wall Cladding', 'Cladding', 'Roofing & Cladding'].includes(p.categoryName),
+  },
+  {
+    id: 'decking',
+    name: 'Decking',
+    shortDesc:
+      'Anti-slip grooved round-hole 150×25 mm WPC decking planks suited for swimming pool decks, stairs, gates, wall cladding, and partitions.',
+    icon: Layers,
+    match: (p) => p.categoryName === 'Decking',
+  },
+  {
+    id: 'railings-and-fence',
+    name: 'Railings and Fence',
+    shortDesc:
+      '50 mm diameter hollow WPC tubes with 5 mm wall thickness for durable railings, louvers, boundary fences, and interior accents.',
+    icon: Maximize,
+    match: (p) => p.categoryName === 'Railings and Fence',
+  },
+  {
+    id: 'roofing',
+    name: 'Roofing',
+    shortDesc:
+      'Interlocking Dark Brown 150×25 mm WPC roofing tiles engineered for dual use across pitched roofs and weather-exposed exterior wall cladding.',
+    icon: Home,
+    match: (p) => p.categoryName.includes('Roofing'),
+  },
+  {
+    id: 'flooring',
+    name: 'Flooring',
+    shortDesc:
+      'Solid interlocking 300×15 mm WPC boards designed for interior flooring, stairs, wall panels, and matching skirting with zero swelling.',
+    icon: Component,
+    match: (p) => p.categoryName === 'Flooring',
+  },
+];
 
 export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
   onSelectCategory,
@@ -48,13 +91,13 @@ export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
         {/* Section Header */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <p className="eyebrow">01 / What we supply</p>
+            <p className="eyebrow">03 / What we supply</p>
             <h2 className="mt-4 h-display text-4xl sm:text-5xl lg:text-6xl leading-[0.92] text-char-950">
-              Fourteen systems.{' '}
+              Seven WPC ranges.{' '}
               <span className="text-signal-700">One showroom.</span>
             </h2>
             <p className="mt-4 text-base sm:text-lg text-char-600 max-w-2xl leading-relaxed">
-              From structural termite-proof WPC boards and solid door frames to fluted wall louvers, high-gloss PVC marble, and click-lock SPC flooring.
+              Door and window frames, structural beams and columns, fluted wall cladding, outdoor decking, railings, roofing tiles, and interlocking flooring.
             </p>
           </div>
 
@@ -64,11 +107,13 @@ export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
           </a>
         </div>
 
-        {/* Keystone Contiguous 2px Border Grid */}
-        <ul className="mt-12 grid gap-0.5 border-2 border-char-900 bg-char-900 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {PRODUCT_CATEGORIES.map((cat: ProductCategory, index: number) => {
-            const IconComponent = CATEGORY_ICONS[cat.icon] || Layers;
+        {/* Keystone Contiguous 2px Border Grid (7 categories + 1 showroom CTA = 8 balanced cells) */}
+        <ul className="mt-12 grid gap-0.5 border-2 border-char-900 bg-char-900 sm:grid-cols-2 lg:grid-cols-4">
+          {SUPPLY_CATEGORIES.map((cat, index) => {
+            const IconComponent = cat.icon;
             const num = String(index + 1).padStart(2, '0');
+            const count = PRODUCTS.filter(cat.match).length;
+
             return (
               <li
                 key={cat.id}
@@ -92,13 +137,13 @@ export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
                 </p>
 
                 <p className="mt-5 spec text-char-600">
-                  {cat.materialFamily} · {cat.productCount} variants
+                  WPC · {count} {count === 1 ? 'profile' : 'profiles'}
                 </p>
 
                 <button
                   type="button"
                   onClick={() => onSelectCategory(cat.id)}
-                  className="mt-4 inline-flex items-center gap-2 font-display text-sm font-semibold tracking-[0.1em] text-char-950 uppercase text-left after:absolute after:inset-0"
+                  className="mt-4 inline-flex items-center gap-2 font-display text-sm font-semibold tracking-[0.1em] text-char-950 uppercase text-left after:absolute after:inset-0 cursor-pointer"
                 >
                   <span>Explore Range</span>
                   <ArrowRight
@@ -110,15 +155,15 @@ export const CategoryHighlights: React.FC<CategoryHighlightsProps> = ({
             );
           })}
 
-          {/* Architectural Fill Cell when 14 items sit on 4-column desktop (2 remaining slots) */}
-          <li className="hidden xl:flex xl:col-span-2 flex-col justify-between bg-char-950 text-white p-8">
+          {/* 8th Balanced Cell — Direct Showroom Access CTA */}
+          <li className="flex flex-col justify-between bg-char-950 text-white p-6">
             <div>
               <p className="spec text-signal-400">Direct Showroom Access</p>
-              <h3 className="mt-3 h-display text-3xl sm:text-4xl leading-[0.95] text-white">
+              <h3 className="mt-4 h-display text-2xl sm:text-3xl leading-[0.95] text-white">
                 Compare Physical Cross-Sections in Kudlur
               </h3>
-              <p className="mt-3 text-sm text-concrete-300 max-w-md leading-relaxed">
-                Inspect board densities, door frame wall thickness, and surface laminates in person before placing an order for your site.
+              <p className="mt-3 text-sm text-concrete-300 leading-relaxed">
+                Inspect frame wall thickness, fluted textures, and both colour options in person before ordering for your site.
               </p>
             </div>
             <div className="mt-6">

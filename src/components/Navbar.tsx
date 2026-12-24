@@ -8,12 +8,14 @@ interface NavbarProps {
   activeSection: string;
   onNavigate: (sectionId: string) => void;
   onOpenEnquiryModal: () => void;
+  forceSolidBg?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onNavigate,
   onOpenEnquiryModal,
+  forceSolidBg = false,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
-        isScrolled || mobileMenuOpen
+        forceSolidBg || isScrolled || mobileMenuOpen
           ? 'bg-black/92 backdrop-blur-md border-b border-white/15'
           : 'bg-transparent border-b border-transparent'
       }`}
@@ -146,23 +148,32 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Get a Quote
               </button>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="space-y-2">
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-dark border-white/25 text-xs py-2.5 px-3 justify-center"
+                  className="btn btn-dark border-white/25 text-xs py-2.5 px-3 w-full justify-center"
                 >
                   <MessageCircle className="size-4 text-signal-400" aria-hidden="true" />
                   <span>WhatsApp</span>
                 </a>
-                <a
-                  href={getTelUrl()}
-                  className="btn btn-ghost-light text-xs py-2.5 px-3 justify-center"
-                >
-                  <PhoneCall className="size-4" aria-hidden="true" />
-                  <span>{BUSINESS_CONFIG.primaryPhone}</span>
-                </a>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={getTelUrl(BUSINESS_CONFIG.primaryPhone)}
+                    className="btn btn-ghost-light text-xs py-2.5 px-2 justify-center tabular-nums"
+                  >
+                    <PhoneCall className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{BUSINESS_CONFIG.primaryPhone}</span>
+                  </a>
+                  <a
+                    href={getTelUrl(BUSINESS_CONFIG.secondaryPhone)}
+                    className="btn btn-ghost-light text-xs py-2.5 px-2 justify-center tabular-nums"
+                  >
+                    <PhoneCall className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{BUSINESS_CONFIG.secondaryPhone}</span>
+                  </a>
+                </div>
               </div>
             </li>
           </ul>

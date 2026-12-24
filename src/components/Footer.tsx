@@ -8,9 +8,16 @@ import { PRODUCT_CATEGORIES } from '../data/products';
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
   onSelectCategory: (categoryId: string) => void;
+  onOpenPrivacyPolicy: () => void;
+  onOpenCookiePreferences: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigate,
+  onSelectCategory,
+  onOpenPrivacyPolicy,
+  onOpenCookiePreferences,
+}) => {
   return (
     <footer className="bg-char-950 text-concrete-300 pb-20 sm:pb-0">
       <div className="container-x grid gap-12 pt-16 pb-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
@@ -34,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
           </a>
 
           <p className="mt-5 max-w-sm text-sm text-concrete-300 leading-relaxed">
-            Supplier of WPC boards, waterproof doors, fluted louvers, UV PVC marble sheets, and rigid-core SPC flooring in Kudlur, Kushalnagar, Kodagu, Karnataka.
+            Supplier of WPC door and window frames, window shutters, beams and columns, fluted wall cladding, decking, railings, roofing tiles, and interior flooring cladding in Kudlur, Kushalnagar, Kodagu, Karnataka.
           </p>
 
           <p className="mt-5 spec text-concrete-400">
@@ -118,14 +125,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
             Kodagu, Karnataka {BUSINESS_CONFIG.pincode}
           </address>
 
-          <p className="mt-4">
+          <div className="mt-4 space-y-1">
             <a
-              href={getTelUrl()}
-              className="font-display text-2xl font-semibold tracking-wide text-white hover:text-signal-400 tabular-nums"
+              href={getTelUrl(BUSINESS_CONFIG.primaryPhone)}
+              className="block font-display text-2xl font-semibold tracking-wide text-white hover:text-signal-400 tabular-nums leading-tight"
             >
               {BUSINESS_CONFIG.primaryPhone}
             </a>
-          </p>
+            <a
+              href={getTelUrl(BUSINESS_CONFIG.secondaryPhone)}
+              className="block font-display text-2xl font-semibold tracking-wide text-white hover:text-signal-400 tabular-nums leading-tight"
+            >
+              {BUSINESS_CONFIG.secondaryPhone}
+            </a>
+          </div>
 
           <p className="mt-1">
             <a
@@ -147,9 +160,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10">
         <div className="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-concrete-400">
-          <p>
-            &copy; {new Date().getFullYear()} {BUSINESS_CONFIG.brandName}. Kudlur, Kushalnagar, Kodagu.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>
+              &copy; {new Date().getFullYear()} {BUSINESS_CONFIG.brandName}. Kudlur, Kushalnagar, Kodagu.
+            </p>
+            <button
+              type="button"
+              onClick={onOpenPrivacyPolicy}
+              className="text-concrete-300 hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCookiePreferences}
+              className="text-concrete-300 hover:text-white underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
+          </div>
           <a
             href="#home"
             onClick={(e) => {

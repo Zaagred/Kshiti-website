@@ -17,10 +17,10 @@ export const FaqSection: React.FC = () => {
           <p className="eyebrow">07 / Technical FAQ</p>
           <h2 className="mt-4 h-display text-4xl sm:text-5xl leading-[0.94] text-char-950">
             Common Questions on{' '}
-            <span className="text-signal-700">WPC, PVC &amp; Installation.</span>
+            <span className="text-signal-700">WPC Profiles &amp; Installation.</span>
           </h2>
           <p className="mt-3 text-base text-char-600">
-            Answers on moisture resistance, carpenter tooling, finishes, and Kodagu showroom visits.
+            Practical answers on WPC waterproofing, termite resistance, available sizes, outdoor durability, and Kudlur showroom visits.
           </p>
         </div>
 

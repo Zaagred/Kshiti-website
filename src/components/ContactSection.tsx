@@ -1,8 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { MapPin, Phone, MessageCircle, Mail, Clock, Send, CheckCircle, Copy, Check, ExternalLink } from 'lucide-react';
 import { BUSINESS_CONFIG, getWhatsAppUrl, getTelUrl } from '../data/businessConfig';
-import { PRODUCT_CATEGORIES } from '../data/products';
 import { ShowroomMapEmbed } from './ShowroomMapEmbed';
+
+const WPC_ENQUIRY_CATEGORIES = [
+  'Doors and Windows',
+  'Beams and Columns',
+  'Cladding',
+  'Decking',
+  'Railings and Fence',
+  'Roofing',
+  'Flooring',
+  'Multiple WPC Products / Full Site',
+] as const;
 
 interface ContactSectionProps {
   prefilledProduct?: string;
@@ -16,12 +26,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(PRODUCT_CATEGORIES[0].name);
+  const [selectedCategory, setSelectedCategory] = useState<string>(WPC_ENQUIRY_CATEGORIES[0]);
   const [projectType, setProjectType] = useState('Home Renovation / New House');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     if (prefilledProduct) {
+      setSelectedCategory('Specific Product Enquiry');
       setMessage(`Enquiring about: ${prefilledProduct}. Please share availability, dimensions, and pricing.`);
     }
   }, [prefilledProduct]);
@@ -100,7 +111,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <span className="text-signal-700">{BUSINESS_CONFIG.brandName}.</span>
             </h2>
             <p className="mt-4 text-base text-char-600 leading-relaxed max-w-2xl">
-              Visit our Kudlur, Kushalnagar showroom to inspect physical profiles, or submit your room dimensions below for a structured WhatsApp or email quote.
+              Visit our Kudlur, Kushalnagar showroom to inspect physical WPC profiles, or submit your sizes and requirements below for a direct WhatsApp or email quote.
             </p>
           </div>
 
@@ -154,6 +165,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         className="block mt-0.5 font-mono text-sm font-medium text-char-900 hover:text-signal-700 tabular-nums"
                       >
                         {BUSINESS_CONFIG.primaryPhone}
+                      </a>
+                      <a
+                        href={getTelUrl(BUSINESS_CONFIG.secondaryPhone)}
+                        className="block mt-0.5 font-mono text-sm font-medium text-char-900 hover:text-signal-700 tabular-nums"
+                      >
+                        {BUSINESS_CONFIG.secondaryPhone}
                       </a>
                     </div>
                   </div>
@@ -308,9 +325,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         className="w-full px-4 py-3 text-sm bg-concrete-50 border-2 border-concrete-300 focus:border-char-900 focus:bg-white focus:outline-none text-char-950"
                       >
                         {prefilledProduct && <option value="Specific Product Enquiry">Product: {prefilledProduct}</option>}
-                        {PRODUCT_CATEGORIES.map((cat) => (
-                          <option key={cat.id} value={cat.name}>
-                            {cat.name}
+                        {WPC_ENQUIRY_CATEGORIES.map((categoryName) => (
+                          <option key={categoryName} value={categoryName}>
+                            {categoryName}
                           </option>
                         ))}
                       </select>
@@ -344,7 +361,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Specify room dimensions, preferred finishes (e.g. Teak louver, Calacatta marble, 5mm SPC oak), or sq.ft quantity..."
+                      placeholder="Specify sizes, preferred colours, quantities, or application (e.g. 110×55 mm Vascal door frame, 220×25 mm fluted panel, 150×25 mm decking)..."
                       className="w-full px-4 py-3 text-sm bg-concrete-50 border-2 border-concrete-300 focus:border-char-900 focus:bg-white focus:outline-none text-char-950"
                     />
                   </div>
@@ -473,9 +490,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <MessageCircle className="size-5 text-signal-400" aria-hidden="true" />
               <span>WhatsApp Showroom</span>
             </a>
-            <a href={getTelUrl()} className="btn btn-ghost-light btn-lg tabular-nums">
+            <a href={getTelUrl(BUSINESS_CONFIG.primaryPhone)} className="btn btn-ghost-light btn-lg tabular-nums">
               <Phone className="size-5" aria-hidden="true" />
               <span>{BUSINESS_CONFIG.primaryPhone}</span>
+            </a>
+            <a href={getTelUrl(BUSINESS_CONFIG.secondaryPhone)} className="btn btn-ghost-light btn-lg tabular-nums">
+              <Phone className="size-5" aria-hidden="true" />
+              <span>{BUSINESS_CONFIG.secondaryPhone}</span>
             </a>
           </div>
         </div>

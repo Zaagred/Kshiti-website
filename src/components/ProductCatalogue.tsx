@@ -10,6 +10,43 @@ interface ProductCatalogueProps {
   onOpenEnquiryModal: () => void;
 }
 
+const APPLICATION_FILTERS = [
+  { id: 'All', label: 'All Uses' },
+  { id: 'door-window', label: 'Door & Window' },
+  { id: 'wall-ceiling', label: 'Wall & Ceiling' },
+  { id: 'outdoor-gate', label: 'Outdoor & Gate' },
+  { id: 'flooring-stair', label: 'Flooring & Stair' },
+] as const;
+
+type ApplicationFilterId = (typeof APPLICATION_FILTERS)[number]['id'];
+
+const CATALOGUE_CATEGORIES = [
+  { id: 'doors-and-windows', label: 'Doors and Windows', match: (p: ProductItem) => p.categoryName === 'Doors and Windows' },
+  { id: 'beams-and-columns', label: 'Beams and Columns', match: (p: ProductItem) => p.categoryName === 'Beams and Columns' },
+  { id: 'cladding', label: 'Cladding', match: (p: ProductItem) => ['Wall Cladding', 'Cladding', 'Roofing & Cladding'].includes(p.categoryName) },
+  { id: 'decking', label: 'Decking', match: (p: ProductItem) => p.categoryName === 'Decking' },
+  { id: 'railings-and-fence', label: 'Railings and Fence', match: (p: ProductItem) => p.categoryName === 'Railings and Fence' },
+  { id: 'roofing', label: 'Roofing', match: (p: ProductItem) => p.categoryName.includes('Roofing') },
+  { id: 'flooring', label: 'Flooring', match: (p: ProductItem) => p.categoryName === 'Flooring' },
+] as const;
+
+function matchesApplicationFilter(p: ProductItem, filterId: ApplicationFilterId): boolean {
+  if (filterId === 'All') return true;
+  const hay = `${p.name} ${p.categoryName} ${p.applications.join(' ')}`.toLowerCase();
+  switch (filterId) {
+    case 'door-window':
+      return hay.includes('door') || hay.includes('window') || hay.includes('vascal') || hay.includes('shutter');
+    case 'wall-ceiling':
+      return hay.includes('wall') || hay.includes('ceiling') || hay.includes('auditorium') || hay.includes('cladding') || hay.includes('fluted');
+    case 'outdoor-gate':
+      return hay.includes('pergola') || hay.includes('gate') || hay.includes('fence') || hay.includes('pool') || hay.includes('railing') || hay.includes('exterior') || hay.includes('roof');
+    case 'flooring-stair':
+      return hay.includes('flooring') || hay.includes('stair') || hay.includes('deck') || hay.includes('skirting');
+    default:
+      return true;
+  }
+}
+
 export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
   selectedCategoryId,
   onSelectCategory,
@@ -17,21 +54,29 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
   onOpenEnquiryModal,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFamily, setSelectedFamily] = useState<string>('All');
+  const [selectedApplication, setSelectedApplication] = useState<ApplicationFilterId>('All');
 
-  const materialFamilies = ['All', 'WPC', 'PVC', 'Flooring', 'Acoustic & Decorative', 'Architectural Hardware'];
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const cat of CATALOGUE_CATEGORIES) {
+      counts[cat.id] = PRODUCTS.filter(cat.match).length;
+    }
+    return counts;
+  }, []);
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((p) => {
-      if (selectedCategoryId && p.categoryId !== selectedCategoryId) {
-        return false;
-      }
-
-      if (selectedFamily !== 'All') {
-        const cat = PRODUCT_CATEGORIES.find((c) => c.id === p.categoryId);
-        if (cat && cat.materialFamily !== selectedFamily) {
+      if (selectedCategoryId) {
+        const catalogueCat = CATALOGUE_CATEGORIES.find((c) => c.id === selectedCategoryId);
+        if (catalogueCat) {
+          if (!catalogueCat.match(p)) return false;
+        } else if (p.categoryId !== selectedCategoryId) {
           return false;
         }
+      }
+
+      if (!matchesApplicationFilter(p, selectedApplication)) {
+        return false;
       }
 
       if (searchQuery.trim()) {
@@ -39,17 +84,22 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
         const inName = p.name.toLowerCase().includes(query);
         const inCategory = p.categoryName.toLowerCase().includes(query);
         const inDesc = p.description.toLowerCase().includes(query);
+        const inDims = p.dimensions.toLowerCase().includes(query) || p.thickness.toLowerCase().includes(query);
+        const inSpecs = Object.values(p.specifications).some((v) => v.toLowerCase().includes(query));
         const inFinishes = p.finishes.some((f) => f.toLowerCase().includes(query));
         const inApps = p.applications.some((a) => a.toLowerCase().includes(query));
-        return inName || inCategory || inDesc || inFinishes || inApps;
+        return inName || inCategory || inDesc || inDims || inSpecs || inFinishes || inApps;
       }
 
       return true;
     });
-  }, [selectedCategoryId, selectedFamily, searchQuery]);
+  }, [selectedCategoryId, selectedApplication, searchQuery]);
 
-  const activeCategoryObject = useMemo(() => {
-    return PRODUCT_CATEGORIES.find((c) => c.id === selectedCategoryId);
+  const activeCategoryLabel = useMemo(() => {
+    if (!selectedCategoryId) return null;
+    const cat = CATALOGUE_CATEGORIES.find((c) => c.id === selectedCategoryId);
+    if (cat) return cat.label;
+    return PRODUCT_CATEGORIES.find((c) => c.id === selectedCategoryId)?.name ?? null;
   }, [selectedCategoryId]);
 
   return (
@@ -86,7 +136,7 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search material, finish, or thickness (e.g. fluted, oak, 18mm)..."
+                placeholder="Search product, size, or use (e.g. door frame, decking, 120mm)..."
                 aria-label="Search materials catalogue"
                 className="w-full pl-10 pr-10 py-2.5 text-sm bg-white border-2 border-concrete-300 focus:border-char-900 focus:outline-none text-char-950 placeholder:text-char-500"
               />
@@ -102,23 +152,23 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
               )}
             </div>
 
-            {/* Material Family Segmented Filter */}
+            {/* Application Use Filter */}
             <div className="lg:col-span-7 flex flex-wrap items-center gap-1.5 lg:justify-end">
-              {materialFamilies.map((fam) => (
+              {APPLICATION_FILTERS.map((app) => (
                 <button
-                  key={fam}
+                  key={app.id}
                   type="button"
-                  onClick={() => setSelectedFamily(fam)}
-                  data-active={selectedFamily === fam ? 'true' : 'false'}
+                  onClick={() => setSelectedApplication(app.id)}
+                  data-active={selectedApplication === app.id ? 'true' : 'false'}
                   className="chip text-xs py-2 px-3"
                 >
-                  {fam}
+                  {app.label}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Category Filter Strip */}
+          {/* Product Category Filter Strip */}
           <div className="mt-4 pt-4 border-t border-concrete-300 flex items-center gap-2 overflow-x-auto pb-1">
             <button
               type="button"
@@ -129,7 +179,7 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
               All ({PRODUCTS.length})
             </button>
 
-            {PRODUCT_CATEGORIES.map((cat) => (
+            {CATALOGUE_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
@@ -137,19 +187,27 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
                 data-active={selectedCategoryId === cat.id ? 'true' : 'false'}
                 className="chip text-xs py-1.5 px-3 shrink-0"
               >
-                {cat.name}
+                {cat.label} ({categoryCounts[cat.id]})
               </button>
             ))}
           </div>
         </div>
 
         {/* Active Filter Status Line */}
-        {(selectedCategoryId || selectedFamily !== 'All' || searchQuery) && (
+        {(selectedCategoryId || selectedApplication !== 'All' || searchQuery) && (
           <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-signal-500 bg-concrete-50 px-4 py-3 mb-8 text-xs">
             <div className="font-mono text-char-800">
               Showing <strong className="text-signal-700">{filteredProducts.length}</strong> matching profiles
-              {activeCategoryObject && (
-                <span> · Category: <strong>{activeCategoryObject.name}</strong></span>
+              {activeCategoryLabel && (
+                <span> · Category: <strong>{activeCategoryLabel}</strong></span>
+              )}
+              {selectedApplication !== 'All' && (
+                <span>
+                  {' '}· Use:{' '}
+                  <strong>
+                    {APPLICATION_FILTERS.find((a) => a.id === selectedApplication)?.label}
+                  </strong>
+                </span>
               )}
               {searchQuery && (
                 <span> · Query: <strong>"{searchQuery}"</strong></span>
@@ -159,7 +217,7 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
               type="button"
               onClick={() => {
                 onSelectCategory(null);
-                setSelectedFamily('All');
+                setSelectedApplication('All');
                 setSearchQuery('');
               }}
               className="font-display text-xs font-bold uppercase tracking-[0.1em] text-signal-700 hover:underline"
@@ -275,7 +333,7 @@ export const ProductCatalogue: React.FC<ProductCatalogueProps> = ({
               type="button"
               onClick={() => {
                 onSelectCategory(null);
-                setSelectedFamily('All');
+                setSelectedApplication('All');
                 setSearchQuery('');
               }}
               className="btn btn-signal text-xs py-2.5 px-5"

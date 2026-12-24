@@ -39,7 +39,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   pincode: '571232',
   fullAddress: 'Opp. Unique Academy School, Kudlur, Kushalnagar, Kodagu, Karnataka, 571232',
   primaryPhone: '+91 8217397698',
-  secondaryPhone: '+91 8217397698',
+  secondaryPhone: '+91 9481697176',
   whatsappNumber: '918217397698',
   whatsappDisplay: '+91 8217397698',
   email: 'kshitihome@zohomail.in',

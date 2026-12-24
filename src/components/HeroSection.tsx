@@ -31,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </h1>
 
               <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-concrete-300">
-                Architectural WPC boards, waterproof doors, fluted louvers, UV PVC marble sheets, and rigid-core SPC flooring engineered for homes, resorts, and commercial builds across Karnataka.
+                WPC door and window frames, window shutters, beams and columns, fluted wall cladding, decking, railings, roofing tiles, and interior flooring cladding built for homes, resorts, and commercial builds across Karnataka.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -64,46 +64,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Bottom Full-Width 4-Column Architectural KPI Strip */}
+        {/* Bottom Full-Width 4-Column Product Characteristics Strip */}
         <div className="border-t border-white/15">
           <dl className="container-x grid grid-cols-2 lg:grid-cols-4">
             <div className="py-7 pr-4">
-              <dt className="spec text-concrete-300">Product Disciplines</dt>
-              <dd className="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">
-                14
-              </dd>
-              <dd className="mt-1 text-xs sm:text-sm text-concrete-400">
-                WPC, PVC &amp; SPC ranges
-              </dd>
-            </div>
-
-            <div className="py-7 border-l border-white/15 pl-6 sm:pl-8">
-              <dt className="spec text-concrete-300">Stocked Profiles</dt>
-              <dd className="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">
-                42<span className="text-signal-500">+</span>
-              </dd>
-              <dd className="mt-1 text-xs sm:text-sm text-concrete-400">
-                Ready for dispatch at Kudlur
-              </dd>
-            </div>
-
-            <div className="py-7 pr-4 border-t lg:border-t-0 lg:border-l border-white/15 lg:pl-8">
-              <dt className="spec text-concrete-300">Moisture &amp; Borer Rating</dt>
+              <dt className="spec text-concrete-300">Waterproof Core</dt>
               <dd className="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">
                 100<span className="text-signal-500">%</span>
               </dd>
               <dd className="mt-1 text-xs sm:text-sm text-concrete-400">
-                Waterproof polymer core
+                Moisture &amp; weather resistant
+              </dd>
+            </div>
+
+            <div className="py-7 border-l border-white/15 pl-6 sm:pl-8">
+              <dt className="spec text-concrete-300">Termite &amp; Borer Proof</dt>
+              <dd className="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">
+                100<span className="text-signal-500">%</span>
+              </dd>
+              <dd className="mt-1 text-xs sm:text-sm text-concrete-400">
+                Immune to termites &amp; borers
+              </dd>
+            </div>
+
+            <div className="py-7 pr-4 border-t lg:border-t-0 lg:border-l border-white/15 lg:pl-8">
+              <dt className="spec text-concrete-300">WPC Composition</dt>
+              <dd className="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">
+                50<span className="text-signal-500">/</span>50
+              </dd>
+              <dd className="mt-1 text-xs sm:text-sm text-concrete-400">
+                50% plastic &amp; 50% sawdust
               </dd>
             </div>
 
             <div className="py-7 border-l border-t lg:border-t-0 border-white/15 pl-6 sm:pl-8">
-              <dt className="spec text-concrete-300">Districts Supplied</dt>
+              <dt className="spec text-concrete-300">Warp, Rot &amp; Swell</dt>
               <dd className="mt-2 font-display text-4xl sm:text-5xl font-bold text-white tabular-nums">
-                08<span className="text-signal-500">+</span>
+                0<span className="text-signal-500">%</span>
               </dd>
               <dd className="mt-1 text-xs sm:text-sm text-concrete-400">
-                Kodagu, Hassan &amp; Mysuru
+                Low-maintenance durability
               </dd>
             </div>
           </dl>
